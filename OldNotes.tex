@@ -1,0 +1,172 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath, amssymb}
+
+\begin{document}
+
+\section*{Chapter I. Differential Analysis}
+
+In this chapter the basic results concerning differentiation
+of functions between finite dimensional real vector spaces are
+established. The idea of differentiation, being a limiting concept,
+presupposes an idea of distance. To this end, the idea of
+a norm on a vector space will first be defined. The norm
+of an element of a vector space can be regarded as the
+distance of that element from the origin. A vector space
+with a norm is immediately endowed with a metric and
+hence with a topology. Any finite dimensional vector space
+can, via an arbitrary choice of a basis, be given a norm,
+and it will be shown that any two norms on such a
+space induce the same topology. The stage is then set
+for the study of differentiation of functions between two spaces,
+with the reassuring knowledge that norms exist but that
+it is largely immaterial which particular norm is selected.
+
+\subsection*{§1. Normed Spaces}
+
+\textbf{Definition.} Let $E$ be a vector space over $\mathbb{R}$ (throughout
+$\mathbb{R}$ denotes the real numbers). A \emph{norm} on $E$ is a function
+\[
+\| \cdot \| : E \to \mathbb{R}
+\]
+such that
+\begin{enumerate}
+    \item[(i)] $\|x\| \ge 0$ for all $x \in E$,
+    \item[(ii)] $\|x\| = 0$ if and only if $x = 0$,
+    \item[(iii)] $\|\lambda x\| = |\lambda| \, \|x\|$ for all $\lambda \in \mathbb{R}$ and all $x \in E$,
+    \item[(iv)] $\|x + y\| \le \|x\| + \|y\|$ for all $x, y \in E$.
+\end{enumerate}
+
+\section*{Normed Spaces}
+
+A \textbf{normed space} is a vector space (over $\mathbb{R}$) together with a norm.
+
+\subsection*{Examples}
+\begin{enumerate}
+    \item[(a)] $E = \mathbb{R}$ and $\|x\| = |x|$.
+    \item[(b)] $E = \mathbb{R}^n$, where $\mathbb{R}^n$ is the space of $n$-tuples, and
+    \[
+      \|(x_1, x_2, \ldots, x_n)\| = \left( \sum_{i=1}^n x_i^2 \right)^{1/2}.
+    \]
+    \item[(c)] $E$ is a finite-dimensional space with basis $e_1, e_2, \ldots, e_n$, and
+    \[
+      \left\| \sum_{i=1}^n \alpha_i e_i \right\| = \left( \sum_{i=1}^n \alpha_i^2 \right)^{1/2}.
+    \]
+\end{enumerate}
+
+The first two of these examples are, of course, but special cases of the third.  
+If $E_1, E_2, \ldots, E_n$ are all vector spaces over $\mathbb{R}$,  
+$E_1 \times E_2 \times \cdots \times E_n$ denotes the space of $n$-tuples
+\[
+\{ (x_1, x_2, \ldots, x_n) : x_i \in E_i \},
+\]
+in which addition is defined coordinatewise (this is sometimes written with a direct sum notation).  
+Suppose now that each of the $n$ spaces has a norm; then a norm can be defined on $E_1 \times E_2 \times \cdots \times E_n$ as follows.
+
+\subsection*{Definition}
+Let $E_i$ $(i = 1, 2, \ldots, n)$ be normed spaces.  
+The \textbf{induced norm} on $E_1 \times E_2 \times \cdots \times E_n$ is defined by
+\[
+  \|(x_1, x_2, \ldots, x_n)\| = \max \{ \|x_1\|, \|x_2\|, \ldots, \|x_n\| \}.
+\]
+
+\subsection*{Note}
+\begin{enumerate}
+
+    \item[(a)] On the right-hand side of this expression, the symbol $\|\cdot\|$ has $n$ different meanings.  
+    It is common practice to use the same norm symbol to avoid excessive notation,  
+    provided that when it is applied to an element of a vector space, it is not ambiguous,  
+    i.e.\ there is only one norm operating on that space each space in question.
+
+    \item[(b)] It is a quick formality to check that the above definition does give a norm, i.e.\ it satisfies the axioms of a norm.
+
+    \item[(c)] Two other norms can be defined on $E_1 \times E_2 \times \cdots \times E_n$ by
+    \[
+      \|(x_1, x_2, \ldots, x_n)\| = \sum_{i=1}^n \|x_i\|,
+    \]
+    or by
+    \[
+      \|(x_1, x_2, \ldots, x_n)\| = \left( \sum_{i=1}^n \|x_i\|^2 \right)^{1/2}.
+    \]
+    This latter norm specializes to give that already defined on $\mathbb{R}^n$;
+    $\mathbb{R}^n$ is, of course, $\mathbb{R} \times \mathbb{R} \times \cdots \times \mathbb{R}$.
+
+    \item[(d)] By bracketing $E_1 \times E_2 \times \cdots \times E_n$ in some form, e.g.
+    \[
+      \big( (E_1 \times E_2) \times E_3 \big) \times \cdots \times E_n,
+    \]
+    or
+    \[
+      (E_1 \times \cdots \times E_i) \times (E_{i+1} \times \cdots \times E_n),
+    \]
+    and choosing any one of the above three norms for each bracket, and by enclosing the bracketing in any way the above three, and then defining a norm on the product of the brackets in any of the three ways, a selection of norms can be defined on $E_1 \times \cdots \times E_n$.  
+    If there is any doubt, the norm given in the definition is the norm that will be used.
+\end{enumerate}
+
+It should be noticed that even on $\mathbb{R}^n$ there are very many norms.  
+The next task is to show they are all equivalent.
+
+\subsection*{Definition}
+A norm on a vector space $E$ induces a \textbf{metric}  
+\[
+d : E \times E \to \mathbb{R}
+\]
+defined by the formula
+\[
+d(x, y) = \|x - y\|.
+\]
+
+The axioms of a norm immediately imply that
+\[
+d(x, y) = 0 \ \text{if and only if} \ x = y, \quad 
+d(x, y) = d(y, x),
+\]
+and that 
+\[
+d(x, y) + d(y, z) \ge d(x, z).
+\]
+Thus \( d \) is indeed a metric. This metric gives a topology on \( E \)
+(defining open and closed sets in the usual manner), which is called
+the \emph{topology induced by the norm.}
+
+\medskip
+
+\noindent
+\textbf{Definition.}
+Two norms on a vector space \( E \) are \emph{equivalent} if and only if they induce the same topology on \( E \).
+
+\medskip
+
+\noindent
+\textbf{Lemma 1.1.}
+Let \( E \) and \( F \) be normed vector spaces over \( \mathbb{R} \), and let 
+\(\varphi : E \to F\) be a \emph{linear} map.  
+Then \(\varphi\) is continuous if and only if there exists a constant \( a > 0 \)
+such that
+\[
+\|\varphi(x)\| \le a \|x\| \quad \text{for all } x \in E.
+\]
+
+\medskip
+
+\noindent
+\textbf{Proof.}
+Suppose \(\varphi\) is continuous at the origin \(0 \in E\).
+Then there exists \(\delta > 0\) such that
+\[
+\|\varphi(x) - \varphi(0)\| < 1 \quad \text{whenever } \|x - 0\| < \delta,
+\]
+i.e.
+\[
+\|\varphi(x)\| < 1 \quad \text{if } \|x\| < \delta.
+\]
+If \( y \in E, \ y \neq 0 \), then let \( \frac{\delta}{\|y\|} y \) have norm \(\delta\), so
+\[
+1 > \bigl\| \varphi\!\left( \tfrac{\delta}{\|y\|} y \right) \bigr\|
+= \tfrac{\delta}{\|y\|} \|\varphi(y)\|, \quad \text{as } \varphi \text{ is linear.}
+\]
+Hence \( a \) can be taken to be \( \tfrac{1}{\delta} \).
+
+Conversely, suppose such an \( a \) exists. Then \(\varphi\) is continuous.
+
+\end{document}
+
