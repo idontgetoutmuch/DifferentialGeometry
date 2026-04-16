@@ -1,0 +1,19 @@
+name = "DifferentialGeometry"
+version = "0.1.0"
+defaultTargets = ["differentialgeometry"]
+
+[[lean_lib]]
+name = "DifferentialGeometry"
+
+[[lean_exe]]
+name = "differentialgeometry"
+root = "Main"
+
+[[require]]
+name = "checkdecls"
+git = "https://github.com/PatrickMassot/checkdecls.git"
+
+[[require]]
+name = "«doc-gen4»"
+git = "https://github.com/leanprover/doc-gen4"
+rev = "main"
