@@ -6,6 +6,7 @@
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
 \newtheorem{definition}{Definition}
 
 \theoremstyle{remark}
@@ -391,25 +392,193 @@ $\gamma'$ is $C^{p-1}$,
 
 \end{proof}
 
-\textbf{Theorem 5.5.} Let $V$ be an open subset of a normed space $E$, let $J$ be an open interval containing $0$, and let $X : J \times V \to E$ be a $C^p$ map where $0 \leq p < \infty$; let $a$ be a point of $V$. There exists an open set $U \subset E$ and an open interval $I$, with $(0, a) \in I \times U \subset J \times V$, and a $C^p$ map $f : I \times U \to V$ such that
-
-\begin{enumerate}[(i)]
-   \item $f(0, x) = x$ for all $x \in U$
-   \item $D_1 f(t, x) \cdot 1 = X(t, f(t, x))$ for all $(t, x) \in I \times U$
+\begin{theorem}[5.5]
+Let $V$ be an open subset of a normed space $E$, let $J$ be an open interval containing $0$,
+and let $X : J \times V \to E$ be a $C^p$ map where $0 \leq p < \infty$; let $a$ be a point
+of $V$. There exists an open set $U \subset E$ and an open interval $I$, with
+$(0, a) \in I \times U \subset J \times V$, and a $C^p$ map $f : I \times U \to V$ such that
+\begin{enumerate}[label=(\roman*)]
+    \item $f(0, x) = x$ for all $x \in U$
+    \item $D_1 f(t, x) \cdot 1 = X(t, f(t, x))$ for all $(t, x) \in I \times U$
 \end{enumerate}
+The map $f$ is unique in the sense that any other map with these properties agrees with $f$ on
+the intersection of their domains, some neighbourhood of $(0, a)$.
+\end{theorem}
 
-The map $f$ is unique in the sense that any other map with these properties agrees with $f$ on the intersection of their domains, some neighbourhood of $(0, a)$.
-
-\textbf{Proof.} Let $N(R) = \{ x \in E : \|x - a\| \leq R \}$. Let $r > 0$ be such that $N(2r) \subset V$. Let $K$ be a closed interval such that $0 \in K \subset J$. Now let $A$ and $B$ be positive constants such that
-
+\begin{proof}
+Let $N(R) = \{ x \in E : \|x - a\| \leq R \}$. Let $r > 0$ be such that $N(2r) \subset V$.
+Let $K$ be a closed interval such that $0 \in K \subset J$. Now let $A$ and $B$ be positive
+constants such that
 \[
-\sup \|X(w)\| \leq A
+\sup \|X(w)\| \leq A, \qquad \sup \|D_2 X(w)\| \leq B,
 \]
-\[
-\sup \|D_2 X(w)\| \leq B
-\]
+where the suprema are over all $w \in K \times N(2r)$. Let $\bar{I}_\delta$ be the closed
+interval $[-\delta, \delta]$ where $\delta$ is chosen so small that
+$[-\delta, \delta] \subset K$ and $\delta A < r$, $\delta B < 1$.
 
-where the suprema are over all $w \in K \times N(2r)$. Let $\bar{I}_\delta$ be the closed interval $[-\delta, \delta]$ where $\delta$ is chosen so small that $[-\delta, \delta] \subset K$ and $\delta A < r$, $\delta B < 1$.
+Let $S$ be the set of all continuous functions
+\[
+g : \bar{I}_\delta \times N(r) \to N(2r)
+\]
+such that $g(0, x) = x$ for all $x \in N(r)$. Define a metric $d$ on $S$ by
+\[
+d(g_1, g_2) = \sup_{w \in \bar{I}_\delta \times N(r)} \|g_1(w) - g_2(w)\|.
+\]
+The metric space $(S, d)$ is complete (by the general principle of uniform convergence).
+Define a function $\varphi : S \to S$ by
+\[
+(\varphi g)(t, x) = x + \int_0^t X(u, g(u, x))\, du.
+\]
+Note that $\varphi g \in S$ since $(\varphi g)(0, x) = x$ and
+\[
+\|(\varphi g)(t, x) - a\| \leq \|x - a\| + \left|\int_0^t \|X(u, g(u, x))\|\, du\right|
+\leq r + \delta A < 2r.
+\]
+Next, note that $\varphi$ is a contraction mapping because
+\begin{align*}
+d(\varphi g_1, \varphi g_2)
+&= \sup_{w \in \bar{I}_\delta \times N(r)} \|\varphi g_1\, w - \varphi g_2\, w\| \\
+&= \sup_{(t,x) \in \bar{I}_\delta \times N(r)}
+   \left\|\int_0^t \bigl(X(u, g_1(u,x)) - X(u, g_2(u,x))\bigr)\, du\right\| \\
+&\leq \delta B \sup_w \|g_1(w) - g_2(w)\| = \delta B\, d(g_1, g_2).
+\end{align*}
+(The last step uses the Mean Value Theorem.) Hence, by the contraction mapping lemma, there
+exists a unique function $f \in S$ such that
+\[
+f(t, x) = x + \int_0^t X(u, f(u, x))\, du.
+\]
+Then $f$ satisfies (i) and (ii) of the statement of the theorem, where $I = (-\delta, \delta)$
+and $U$ is any open subset of $N(r)$. If $\hat{f} : \hat{I} \times \hat{N}(r) \to N(2r)$ has
+these properties where $\hat{I} \times \hat{N}(r) \subset \bar{I}_\delta \times N(r)$, then use
+of the above argument on $\hat{S}$, where $\hat{S}$ is all continuous functions
+$\hat{g} : \hat{I} \times \hat{N}(r) \to N(2r)$, shows that $\hat{f}$ is the unique function
+in $\hat{S}$ such that
+\[
+\hat{f}(t, x) = x + \int_0^t X(u, \hat{f}(u, x))\, du.
+\]
+Hence $\hat{f}$ is the restriction of $f$, and so $f$ is unique in the required sense.
+
+It remains to prove that $f$ is $C^p$; this will be troublesome. Certainly by lemma $D_1 f$
+exists, and if $D_2 f$ exists, then
+\[
+D_2 f(t, x) = \mathrm{id} + \int_0^t D_2 X(u, f(u,x)) \circ D_2 f(u, x)\, du.
+\]
+With this in mind, we shall search for a continuous function
+$\alpha : \bar{I}_\delta \times N(r) \to \mathcal{L}(E, E)$ such that
+\begin{equation}\tag{$*$}
+\alpha(t, x) = \mathrm{id} + \int_0^t D_2 X(u, f(u, x)) \circ \alpha(u, x)\, du.
+\end{equation}
+We do know that $f$ is continuous and that
+\begin{align*}
+\|f(t, x) - f(t, y)\|
+&\leq \|x - y\| + \left|\int_0^t \bigl\|X(u, f(u,x)) - X(u, f(u,y))\bigr\|\, du\right| \\
+&\leq \|x - y\| + \left|\int_0^t \mathcal{B}\bigl(\sup_y \|D_2 X\|\bigr)
+   \|f(u,x) - f(u,y)\|\, du\right|
+\end{align*}
+by the Mean Value Theorem. Then, by lemma,
+\begin{equation}\tag{3}
+\|f(t, x) - f(t, y)\| \leq \|x - y\|\, e^{B|t|}.
+\end{equation}
+
+Let $T$ be the set of continuous maps
+\[
+\beta : \bar{I}_\delta \times N(r) \to \mathcal{L}(E, E)
+\]
+and let $\rho$ be the metric on $T$ defined by
+\[
+\rho(\beta_1, \beta_2) = \sup_{w \in \bar{I}_\delta \times N(r)} \|\beta_1(w) - \beta_2(w)\|.
+\]
+As before, $(T, \rho)$ is complete. Let $\psi : T \to T$ be defined by
+\[
+(\psi \beta)(t, x) = \mathrm{id} + \int_0^t D_2 X(u, f(u,x)) \circ \beta(u, x)\, du.
+\]
+Then
+\[
+\rho(\psi\beta_1, \psi\beta_2)
+= \sup_{(u,c) \in \bar{I}_\delta \times N(r)}
+  \left\|\int_0^t D_2 X(u, f(u,x)) \circ \bigl(\beta_1(u,x) - \beta_2(u,x)\bigr)\, du\right\|
+\leq \delta B\, \rho(\beta_1, \beta_2).
+\]
+Hence $\psi$ has a fixed point, which we take as the function $\alpha$.
+
+Now let $\Delta(t, h) = f(t, x+h) - f(t, x) - \alpha(t, x)\, h$, where $h \in E$ and $x$ is
+thought of as `fixed'. Using \textup{(i)} and \textup{(ii)}, we obtain
+\begin{align*}
+\Delta(t, h)
+&= \int_0^t \Bigl\{ X(u, f(u, x+h)) - X(u, f(u,x))
+   - D_2 X(u, f(u,x)) \circ \alpha(u,x)\, h \Bigr\}\, du \\
+&= \int_0^t \Bigl\{ X(u, f(u,x+h)) - X(u, f(u,x))
+   - \bigl(D_2 X(u, f(u,x))\bigr)\bigl(f(u,x+h) - f(u,x)\bigr) \Bigr\}\, du \\
+&\quad + \int_0^t D_2 X(u, f(u,x))\, \Delta(u, h)\, du.
+\end{align*}
+By the Mean Value Theorem the norm of the first integral is less than or equal to
+\[
+\left|\int_0^t \|f(u,x+h) - f(u,x)\|
+  \sup_y \|D_2 X(u,y) - D_2 X(u, f(u,x))\|\, du\right|,
+\]
+where $y$ belongs to the line segment from $f(u,x)$ to $f(u,x+h)$. Now \textup{(3)} implies
+that $\|f(u,x+h) - f(u,x)\| \leq \|h\|\, e^{B|u|}$, and the continuity of $f$ and the uniform
+continuity of $D_2 X$ imply that
+\[
+\sup_y \|D_2 X(u,y) - D_2 X(u, f(u,x))\| < \varepsilon(h)
+\]
+where $\varepsilon(h) \to 0$ as $\|h\| \to 0$. Hence \textup{(4)} $\leq \|h\|\,\varepsilon(h)
+\int_0^t e^{Bu}\, du$. Then
+\[
+\|\Delta(t,h)\| \leq \|h\|\,\varepsilon(h)\int_0^t e^{Bu}\, du
+  + B\left|\int_0^t \|\Delta(u,h)\|\, du\right|,
+\]
+so by lemma,
+\[
+\|\Delta(t,h)\| \leq \|h\|\,\varepsilon(h)\, e^{B|t|} \int_0^t e^{Bu}\, du.
+\]
+Hence $\|h\|^{-2} \|\Delta(t,h)\|$ tends to zero as $\|h\|$ tends to zero, and so $D_2 f$
+exists and is $\alpha$. As $D_1 f$ and $D_2 f$ exist and are continuous, lemma implies that
+$f$ is $C^1$.
+
+\medskip
+\noindent\textit{(Induction on $p$.)} Now assume inductively that for any $C^p$ function $X$,
+with $p < P$, there exists a $C^p$ function $f$, with $f$ being defined on some neighbourhood
+of $(0, a)$. The start of the induction is the above argument (for $p = 1$). Suppose that
+$q < P$.
+
+Define $\hat{X} : I_\delta \times (N(r) \times \mathcal{L}(E,E)) \to E \times \mathcal{L}(E,E)$
+by
+\[
+\hat{X}(t, x, \theta) = \bigl(0,\, D_2 X(t, f(t,x)) \circ \theta\bigr).
+\]
+Then $\hat{X}$ is $C^q$ near $(0, a, \mathrm{id})$, so by the induction there exists a $C^q$
+function $\hat{f}$ mapping a neighbourhood of $(0, a, \mathrm{id})$ to
+$N(r) \times \mathcal{L}(E,E)$ such that
+\[
+\hat{f}(t, x, \theta) = (x, \theta) + \int_0^t \hat{X}(u, \hat{f}(u, x, \theta))\, du.
+\]
+However this equation is satisfied by
+\[
+\hat{f}(t, x, \theta) = \bigl(x,\, D_2 f(t, x) \circ \theta\bigr),
+\]
+and so by the uniqueness of solutions, this does define $\hat{f}$. Restricting to
+$\theta = \mathrm{id}$, $D_2 f$ is seen to be $C^q$ near $(0, a)$. But
+$D_1 f(t,x) \cdot 1 = X(t, f(t,x))$ so $D_1 f$ is $C^q$, thus, using lemma, $f$ is
+$C^{q+1}$, and the induction is complete.
+
+\begin{remark}
+Note that the induction step reduces the domain under consideration.
+\end{remark}
+\end{proof}
+
+\begin{corollary}
+With the same notation, if $Y : V \to E$ is a $C^p$ map, $0 < p \leq \infty$, there exists a
+$C^p$ map $f : I \times U \to V$ such that
+\begin{enumerate}[label=(\roman*)]
+    \item $f(0, x) = x$ for all $x \in U$,
+    \item $D_1 f(t, x) \cdot 1 = Y(f(t, x))$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Just define $X : J \times V \to E$ by $X(t, x) = Y(x)$.
+\end{proof}
 
 \begin{theorem}[5.6]
 The domain $\mathcal{D}$ of the flow $F$ for $X$ is an open subset of $\mathbb{R} \times M$ and
