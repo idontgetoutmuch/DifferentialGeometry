@@ -1,0 +1,204 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath, amssymb}
+\usepackage{tikz-cd}
+\usepackage{enumitem}
+\usepackage{amsthm}
+\usepackage{natbib}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\parskip}{\medskipamount}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+\section{The Lie Group Exponential Map}
+
+We follow the approach of \cite{meinrenken}, §3--4, which constructs the
+exponential map via left-invariant vector fields and establishes smoothness using an augmented
+vector field on $G \times \mathfrak{g}$. We spell out the details of arguments that Meinrenken
+leaves implicit, in particular the smoothness of the map $(g, v) \mapsto d(L_g)_e(v)$
+(Lemma~\ref{lem:mulLeft_deriv}).
+
+Throughout this section, $G$ denotes a Lie group with Lie algebra $\mathfrak{g} = T_e G$.
+For $v \in \mathfrak{g}$, we write $X_v$ for the left-invariant vector field defined by
+$X_v(g) = d(L_g)_e(v)$, where $L_g : G \to G$ denotes left multiplication by $g$. Tangent
+vectors are written as pairs $\langle g, \xi \rangle \in TG$ where $g \in G$ is the base
+point and $\xi \in T_g G$ is the fibre component. We make this explicit even where classical
+expositions leave it implicit, since it is necessary for the formalisation and in our view
+aids clarity.
+
+\begin{lemma}[Left translation preserves integral curves]
+\label{lem:left_translate}
+If $\gamma_v : \mathbb{R} \to G$ is an integral curve of $X_v$, then so is $t \mapsto g
+\cdot \gamma_v(t)$ for any $g \in G$.
+\end{lemma}
+
+\begin{proof}
+By the chain rule applied to $t \mapsto g \cdot \gamma_v(t) = L_g(\gamma_v(t))$,
+\[
+\frac{d}{dt}(g \cdot \gamma_v(t))
+= d(L_g)_{\gamma_v(t)}(\gamma_v'(t))
+= d(L_g)_{\gamma_v(t)}(X_v(\gamma_v(t)))
+\]
+where the second equality uses the hypothesis that $\gamma_v'(t) = X_v(\gamma_v(t))$. Since
+$X_v$ is left-invariant, $d(L_g)_{\gamma_v(t)}(X_v(\gamma_v(t))) = X_v(g \cdot \gamma_v(t))$,
+and therefore
+\[
+\frac{d}{dt}(g \cdot \gamma_v(t)) = X_v(g \cdot \gamma_v(t))
+\]
+showing that $t \mapsto g \cdot \gamma_v(t)$ is an integral curve of $X_v$.
+\end{proof}
+
+\begin{lemma}[Global existence of integral curves]
+\label{lem:exists_global}
+For any $v \in \mathfrak{g}$ there exists a global integral curve $\gamma_v : \mathbb{R} \to
+G$ of $X_v$ with $\gamma_v(0) = e$.
+\end{lemma}
+
+\begin{proof}
+Since $X_v$ is a smooth vector field on $G$, by \cite[Theorem~9.12]{lee2012} there exists a
+local integral curve $\gamma_0$ through $e$ at time $0$, defined on some open interval
+containing $0$. In particular there exists $\varepsilon > 0$ such that $\gamma_0$ is defined
+on $(-\varepsilon, \varepsilon)$.
+
+For any $g \in G$, the translated curve $t \mapsto g \cdot \gamma_0(t)$ is an integral curve
+of $X_v$ through $g$ on the same interval $(-\varepsilon, \varepsilon)$, by
+Lemma~\ref{lem:left_translate}. Thus every point of $G$ has a local integral curve of $X_v$
+defined on the same interval $(-\varepsilon, \varepsilon)$, independent of the basepoint.
+
+By \cite[Lemma~9.15]{lee2012}, the existence of such a uniform local existence time
+$\varepsilon$ is sufficient to conclude that every point of $G$ has a global integral curve.
+In particular there exists a global integral curve $\gamma_v : \mathbb{R} \to G$ with
+$\gamma_v(0) = e$.
+\end{proof}
+
+We can now define the exponential map. By Lemma~\ref{lem:exists_global}, for each $v \in
+\mathfrak{g}$ there exists a global integral curve $\gamma_v : \mathbb{R} \to G$ of $X_v$
+with $\gamma_v(0) = e$, and by \cite[Theorem~9.12]{lee2012} this curve is unique.
+
+\begin{definition}[Exponential map]
+\label{def:exp}
+The \emph{exponential map} $\exp : \mathfrak{g} \to G$ is defined by
+\[
+\exp(v) = \gamma_v(1)
+\]
+where $\gamma_v : \mathbb{R} \to G$ is the unique global integral curve of $X_v$ with
+$\gamma_v(0) = e$.
+\end{definition}
+
+\begin{lemma}[Reparametrisation identity]
+\label{lem:exp_smul}
+For any $v \in \mathfrak{g}$ and $t \in \mathbb{R}$,
+\[
+\gamma_v(t) = \exp(tv).
+\]
+\end{lemma}
+
+\begin{proof}
+For fixed $t \in \mathbb{R}$, the rescaled curve $s \mapsto \gamma_v(st)$ is an integral curve
+of $X_{tv}$, using $X_{tv} = t \cdot X_v$ and the chain rule. Since it starts at $e$ at
+$s = 0$, by uniqueness \cite[Theorem~9.12]{lee2012} it equals the unique global integral curve
+$\gamma_{tv}$ of $X_{tv}$ through $e$. Setting $s = 1$ gives
+\[
+\gamma_v(t) = \gamma_{tv}(1) = \exp(tv). \qedhere
+\]
+\end{proof}
+
+\begin{corollary}
+\label{cor:integral_curve_exp}
+For any $A \in \mathfrak{g}$, the curve $t \mapsto \exp(tA)$ is an integral curve of $X_A$.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:exists_global} there exists a global integral curve $\gamma_A : \mathbb{R}
+\to G$ of $X_A$ with $\gamma_A(0) = e$. By Lemma~\ref{lem:exp_smul}, $\gamma_A(t) = \exp(tA)$
+for all $t \in \mathbb{R}$. Hence $t \mapsto \exp(tA)$ is an integral curve of $X_A$. \qedhere
+\end{proof}
+
+\begin{lemma}
+\label{lem:mulLeft_deriv}
+The map $(g, v) \mapsto \langle g, d(L_g)_e(v)\rangle \in TG$ is smooth.
+\end{lemma}
+
+\begin{proof}
+The derivative of the multiplication map $\mu : G \times G \to G$ at $(g, e)$ splits as
+\[
+d\mu_{(g,e)}(u, v) = d\mu_{(g,e)}(u, 0) + d\mu_{(g,e)}(0, v).
+\]
+The first term vanishes when $u = 0$. The second term equals $d(L_g)_e(v)$ since $\mu(g,
+\cdot) = L_g$. Hence $d\mu_{(g,e)}(0, v) = d(L_g)_e(v)$, and the composition
+\[
+G \times \mathfrak{g}
+\xrightarrow{(g,v) \mapsto (0_g,\, \langle e, v\rangle)}
+TG \times TG
+\xrightarrow{d\mu}
+TG
+\]
+sends $(g, v)$ to $\langle g, d(L_g)_e(v)\rangle \in TG$. The first map is smooth by
+smoothness of the zero section and of $v \mapsto \langle e, v\rangle \in TG$. The second is
+smooth since $\mu$ is smooth. Hence the composition is smooth.
+\end{proof}
+
+\begin{lemma}
+\label{lem:smooth_augmented_vf}
+The augmented vector field $\Xi$, defined by
+\[
+\Xi_{(g,v)} = \langle (g, v),\, (d(L_g)_e(v),\, 0)\rangle \in T(G \times \mathfrak{g}),
+\]
+is smooth as a section of $T(G \times \mathfrak{g})$.
+\end{lemma}
+
+\begin{proof}
+Using the canonical equivalence $T(G \times \mathfrak{g}) \cong TG \times T\mathfrak{g}$, we
+express $\Xi$ as the composition
+\[
+G \times \mathfrak{g}
+\xrightarrow{(g,v) \mapsto (\langle g, d(L_g)_e(v)\rangle,\, \langle v, 0\rangle)}
+TG \times T\mathfrak{g}
+\xrightarrow{\sim}
+T(G \times \mathfrak{g}).
+\]
+The first component $(g, v) \mapsto \langle g, d(L_g)_e(v)\rangle \in TG$ is smooth by
+Lemma~\ref{lem:mulLeft_deriv}. The second component $(g, v) \mapsto \langle v, 0\rangle \in
+T\mathfrak{g}$ is smooth by smoothness of the zero section. The equivalence $TG \times
+T\mathfrak{g} \xrightarrow{\sim} T(G \times \mathfrak{g})$ is smooth. Hence $\Xi$ is smooth.
+\end{proof}
+
+\begin{theorem}
+\label{thm:smooth_exp}
+The exponential map $\exp : \mathfrak{g} \to G$ is smooth.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:smooth_augmented_vf}, the augmented vector field $\Xi$ is smooth on $G
+\times \mathfrak{g}$. By Corollary~\ref{cor:integral_curve_exp}, the curve $t \mapsto
+\exp(tv)$ is an integral curve of the first component of $\Xi$, and the constant curve $t
+\mapsto v$ is an integral curve of the zero field (the second component). Hence $t \mapsto
+(\exp(tv), v)$ is an integral curve of $\Xi$ starting at $(e, v)$.
+
+By \cite[Theorem~9.12]{lee2012} (where smoothness of the flow map $(t, p) \mapsto \Phi_t(p)$
+is part of Lee's definition of a flow), the flow
+\[
+\Theta_t(g, v) = (\exp(tv), v)
+\]
+is smooth in $(t, g, v)$. The exponential map is then the composition
+\[
+\mathfrak{g}
+\xrightarrow{v \mapsto (1, e, v)}
+\mathbb{R} \times G \times \mathfrak{g}
+\xrightarrow{\Theta}
+G \times \mathfrak{g}
+\xrightarrow{\pi_G}
+G
+\]
+of smooth maps, hence smooth.
+\end{proof}
+
+\bibliography{DiffGeom.bib}
+\bibliographystyle{plainnat}
+
+\end{document}

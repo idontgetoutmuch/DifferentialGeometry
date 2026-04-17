@@ -51559,3 +51559,38 @@ The map $f$ is unique in the sense that any other map with these properties agre
 \]
 
 where the suprema are over all $w \in K \times N(2r)$. Let $\bar{I}_\delta$ be the closed interval $[-\delta, \delta]$ where $\delta$ is chosen so small that $[-\delta, \delta] \subset K$ and $\delta A < r$, $\delta B < 1$.
+
+* Log for [2026-04-17 Fri 12:09]
+
+omit [Group G] [LieGroup IG ⊤ G] in
+lemma IsMIntegralCurve.time_shift
+    (γ : ℝ → G) (v : (x : G) → TangentSpace IG x)
+    (hγ : IsMIntegralCurve γ v)
+    (s : ℝ) :
+    IsMIntegralCurve (fun t ↦ γ (s + t)) v := by
+  intro t
+  have hshift : HasMFDerivAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun t ↦ s + t) t
+      (ContinuousLinearMap.id ℝ ℝ) := by
+    have h := (hasDerivAt_id t).const_add s
+    rw [hasMFDerivAt_iff_hasFDerivAt, hasFDerivAt_iff_hasDerivAt]
+    simpa using h
+  exact (hγ (s + t)).comp t hshift
+
+
+lemma expLie_zero
+    [BoundarylessManifold IG G] [CompleteSpace EG] :
+    expLie (0 : GroupLieAlgebra IG G) = 1 := by
+  have hconst : IsMIntegralCurve (fun _ ↦ (1 : G))
+               (mulInvariantVectorField (0 : GroupLieAlgebra IG G)) := by
+    unfold mulInvariantVectorField
+    apply isMIntegralCurve_const
+    simp only [map_zero]
+    exact rfl
+  have hγ := (IsMIntegralCurve.exists_global (0 : GroupLieAlgebra IG G)).choose_spec
+  have heq : (fun _ : ℝ ↦ (1 : G)) =
+             (IsMIntegralCurve.exists_global (0 : GroupLieAlgebra IG G)).choose :=
+    IsMIntegralCurve.unique_global 0 _ _ hconst hγ.2 rfl hγ.1
+  have := congr_fun heq 1
+  simp only [expLie] at this ⊢
+  exact this.symm
+
