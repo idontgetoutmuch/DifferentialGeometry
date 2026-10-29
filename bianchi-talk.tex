@@ -78,23 +78,21 @@ Gravitational Waves and Numerical Relativity, lecture notes}, Appendix A
 \end{frame}
 
 % ---------------------------------------------------------------
-% theta = (theta^a): orthonormal coframe, a column of 1-forms
-% omega = (omega^a_b), Omega = (Omega^a_b): matrices of 1- and 2-forms
-% eta_{abc} = epsilon_{abcd} theta^d
-% Sign of the field equations follows Straumann, General Relativity;
-% check against your own conventions.
+% theta: orthonormal coframe (column of 1-forms), the soldering form
+% omega, Omega: so(1,3)-valued 1- and 2-forms (matrices of forms)
 \begin{frame}{The same, as Cartan writes it}
 
 {\renewcommand{\arraystretch}{1.6}
 \begin{tabular}{@{}l@{\hspace{1.2em}}l@{}}
-\lbl{Connection} &
-  \(d\theta + \omega\wedge\theta = 0, \qquad \omega_{ab} = -\,\omega_{ba}\) \\
+\lbl{Torsion} &
+  \(\Theta = d\theta + \omega\wedge\theta\) \\
 \lbl{Curvature} &
   \(\Omega = d\omega + \omega\wedge\omega\) \\
+\lbl{Levi-Civita} &
+  \(\Theta = 0\) \\
 \lbl{Bianchi identities} &
-  \(\Omega\wedge\theta = 0, \qquad d\Omega + \omega\wedge\Omega - \Omega\wedge\omega = 0\) \\
-\lbl{Field equations} &
-  \(-\tfrac12\, \Omega^{bc}\wedge\eta_{abc} = 8\pi\, {\star}T_a\) \\
+  \(d\Theta + \omega\wedge\Theta = \Omega\wedge\theta, \qquad
+    d\Omega + \omega\wedge\Omega - \Omega\wedge\omega = 0\) \\
 \end{tabular}}
 
 \vspace{1em}
@@ -106,9 +104,81 @@ Gravitational Waves and Numerical Relativity, lecture notes}, Appendix A
 \end{minipage}
 
 \vfill
-\source{\(\theta\): orthonormal coframe; \(\omega\), \(\Omega\): matrices of 1- and 2-forms;
-\(\eta_{abc} = \varepsilon_{abcd}\,\theta^d\).
+\source{\(\theta\): orthonormal coframe (soldering form); \(\omega\), \(\Omega\): \(\mathfrak{so}(1,3)\)-valued 1- and 2-forms;
+\(\Theta = 0\) determines \(\omega\) from \(\theta\).
 Atiyah: Amer.\ Math.\ Monthly 108 (2001).}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Where \(\omega\) lives, and the gap}
+
+{\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{@{}l@{\hspace{1.2em}}l@{}}
+\lbl{On the bundle \(P \to M\)} &
+  \(\omega \in \Omega^1(P;\mathfrak g), \quad \omega(\xi^\#) = \xi, \quad
+    R_g^*\omega = \mathrm{Ad}_{g^{-1}}\,\omega\) \\
+\lbl{On \(U \subset M\)} &
+  \(A = \sigma^*\omega\) \quad {\footnotesize\color{muted}(Yang--Mills field, for a local section \(\sigma\))} \\
+\lbl{Change of section} &
+  \(\sigma_2 = \sigma_1\cdot g \;\Longrightarrow\;
+    A_2 = \mathrm{Ad}_{g^{-1}} A_1 + g^*\Xi\) \\
+\lbl{Frame bundle} &
+  \(\sigma\) a coordinate frame: \(A = \Gamma\), \(g = \partial x/\partial y\) \\
+\end{tabular}}
+
+\vspace{0.3em}
+{\footnotesize\color{muted}\(\xi^\#\): the fundamental vector field of \(\xi\in\mathfrak g\);
+\(\Xi\): the Maurer--Cartan form of \(G\);
+\(g^*\Xi\) is why Christoffel symbols are not tensors.}
+
+\vspace{0.6em}
+\pause
+Three textbooks reach the change-of-section law by treating everything as matrices:
+\(g^{-1}Ag\), \(g^{-1}dg\), one \(\wedge\) for every product.
+\begin{itemize}
+  \item Nakahara: proves it for matrices only
+  \item Frankel: restricts to matrix groups
+  \item Schuller: states the key step (Theorem 22.2) without proof
+\end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Why Lean}
+\begin{itemize}
+  \item I wanted to prove it myself, for any Lie group
+  \item With pen and paper it is too easy to slip into matrices
+  \item SageManifolds: no principal bundles, and it is Python
+  \item Lean and Mathlib: nothing goes through until every product says what it is
+\end{itemize}
+\vfill
+{\color{muted}\small Two years later \ldots}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{What I have done}
+\begin{itemize}
+  \item The gauge law for any Lie group\\
+    {\footnotesize\color{muted}\texttt{yangMills\_transformation}}
+  \item The Christoffel transformation law as a special case,
+    in Schuller's form and in components (Schuller, Example 22.7)\\
+    {\footnotesize\color{muted}\texttt{christoffel\_transformation},
+    \texttt{christoffel\_components}}
+  \item The second Bianchi identity \(d\Omega = [\Omega\wedge\omega]\), for any Lie algebra\\
+    {\footnotesize\color{muted}\texttt{bianchi}}
+\end{itemize}
+\vfill
+\source{\url{https://github.com/idontgetoutmuch/PrincipalBundles}}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{What is next}
+\begin{itemize}
+  \item Tau Ceti's differential forms, so that Bianchi rests on real forms
+    rather than four hypotheses (\(d^2 = 0\), Leibniz, graded antisymmetry, Jacobi)
+  \item The bridge from \(\omega\) back to the geometry:
+    Ehresmann connections, horizontal lifts \(X^H\)
+  \item A soldering form, for torsion and the first Bianchi identity
+\end{itemize}
 \end{frame}
 
 \end{document}
