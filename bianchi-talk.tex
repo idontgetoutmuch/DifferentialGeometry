@@ -1,0 +1,114 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+
+% ---------------------------------------------------------------
+% Look: plain, cream background, rust accent
+% ---------------------------------------------------------------
+\definecolor{ink}{HTML}{1B1F2A}
+\definecolor{paper}{HTML}{F7F5EF}
+\definecolor{rust}{HTML}{9A3412}
+\definecolor{muted}{HTML}{6B6F7A}
+\definecolor{faint}{HTML}{A3A6AD}
+
+\setbeamercolor{background canvas}{bg=paper}
+\setbeamercolor{normal text}{fg=ink}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamercolor{structure}{fg=rust}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{%
+  \hfill\usebeamercolor[fg]{muted}\scriptsize\insertframenumber\hspace{1em}\vspace{0.6em}}
+
+% Row label for the equation list
+\newcommand{\lbl}[1]{{\color{muted}\footnotesize #1}}
+% A quotation with its attribution underneath
+\newcommand{\quoted}[2]{%
+  {\small\itshape #1}\par\vspace{0.3em}
+  {\scriptsize\color{muted} --- #2}\par}
+% Small, faint source line at the foot of a slide
+\newcommand{\source}[1]{{\tiny\color{faint} #1}}
+
+\title{Bianchi in Lean}
+\author{Chester}
+\date{}
+
+\begin{document}
+
+% ---------------------------------------------------------------
+\begin{frame}{General relativity, as numerical relativity writes it}
+
+{\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}l@{\hspace{1.2em}}l@{}}
+\lbl{Christoffel symbols} &
+  \(\Gamma^{\mu}{}_{\beta\gamma}
+    = \tfrac12\, g^{\mu\rho}\bigl(\partial_\beta g_{\gamma\rho}
+      + \partial_\gamma g_{\rho\beta} - \partial_\rho g_{\beta\gamma}\bigr)\) \\
+\lbl{Riemann tensor} &
+  \(R^{\gamma}{}_{\rho\alpha\beta}
+    = \partial_\alpha \Gamma^{\gamma}{}_{\rho\beta}
+    - \partial_\beta \Gamma^{\gamma}{}_{\rho\alpha}
+    + \Gamma^{\mu}{}_{\rho\beta}\,\Gamma^{\gamma}{}_{\mu\alpha}
+    - \Gamma^{\mu}{}_{\rho\alpha}\,\Gamma^{\gamma}{}_{\mu\beta}\) \\
+\lbl{Ricci tensor and scalar} &
+  \(R_{\alpha\beta} = R^{\mu}{}_{\alpha\mu\beta}, \qquad R = R^{\mu}{}_{\mu}\) \\
+\lbl{Einstein tensor} &
+  \(G_{\alpha\beta} = R_{\alpha\beta} - \tfrac12\, g_{\alpha\beta}\, R\) \\
+\lbl{Bianchi identities} &
+  \(R^{\mu}{}_{\nu[\rho\sigma;\lambda]} = 0, \qquad \nabla^{\mu} G_{\mu\alpha} = 0\) \\
+\lbl{Field equations} &
+  \(G_{\alpha\beta} = 8\pi\, T_{\alpha\beta}\) \\
+\end{tabular}}
+
+\vspace{1em}
+\pause
+\hfill
+\begin{minipage}{0.55\textwidth}\raggedright
+\quoted{\guillemotleft\,\ldots\ les débauches d'indices masquent une réalité
+  géométrique souvent très simple.\,\guillemotright}
+  {Élie Cartan, \emph{Leçons sur la géométrie des espaces de Riemann}}
+\end{minipage}
+
+\vfill
+\source{Equations: \href{http://www.damtp.cam.ac.uk/user/us248/Lectures/Notes/gwnr.pdf}{Part III
+Gravitational Waves and Numerical Relativity, lecture notes}, Appendix A
+(printed \(\partial_\rho\gamma_{\beta\gamma}\) corrected to \(\partial_\rho g_{\beta\gamma}\)).}
+\end{frame}
+
+% ---------------------------------------------------------------
+% theta = (theta^a): orthonormal coframe, a column of 1-forms
+% omega = (omega^a_b), Omega = (Omega^a_b): matrices of 1- and 2-forms
+% eta_{abc} = epsilon_{abcd} theta^d
+% Sign of the field equations follows Straumann, General Relativity;
+% check against your own conventions.
+\begin{frame}{The same, as Cartan writes it}
+
+{\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{@{}l@{\hspace{1.2em}}l@{}}
+\lbl{Connection} &
+  \(d\theta + \omega\wedge\theta = 0, \qquad \omega_{ab} = -\,\omega_{ba}\) \\
+\lbl{Curvature} &
+  \(\Omega = d\omega + \omega\wedge\omega\) \\
+\lbl{Bianchi identities} &
+  \(\Omega\wedge\theta = 0, \qquad d\Omega + \omega\wedge\Omega - \Omega\wedge\omega = 0\) \\
+\lbl{Field equations} &
+  \(-\tfrac12\, \Omega^{bc}\wedge\eta_{abc} = 8\pi\, {\star}T_a\) \\
+\end{tabular}}
+
+\vspace{1em}
+\pause
+\hfill
+\begin{minipage}{0.55\textwidth}\raggedright
+\quoted{``Algebra is the offer made by the devil to the mathematician.''}
+  {Michael Atiyah, \emph{Mathematics in the 20th century}}
+\end{minipage}
+
+\vfill
+\source{\(\theta\): orthonormal coframe; \(\omega\), \(\Omega\): matrices of 1- and 2-forms;
+\(\eta_{abc} = \varepsilon_{abcd}\,\theta^d\).
+Atiyah: Amer.\ Math.\ Monthly 108 (2001).}
+\end{frame}
+
+\end{document}
