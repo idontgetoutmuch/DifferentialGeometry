@@ -1,0 +1,56 @@
+#+TITLE: Notation for the falling cat post (draft)
+
+* Montgomery to our notation
+
+| Object                                  | Montgomery                     | Ours                                                        |
+|-----------------------------------------+--------------------------------+-------------------------------------------------------------|
+| configuration space (total space)       | \(Q\)                          | \(Q\)                                                       |
+| shape space (base)                      | \(S\)                          | \(S\)                                                       |
+| projection                              | \(\pi\)                        | \(\pi\)                                                     |
+| structure group                         | \(SO(3)\), \(G\)               | \(G\)                                                       |
+| Lie algebra                             | \(\mathrm{Lie}(SO(3))\)        | \(\mathfrak{g}\)                                            |
+| action                                  | left, \(g\,q\)                 | left, \(g \cdot q\)                                         |
+| local trivialization                    | \(\phi_U(x, g) = g\,s(x)\)     | \(\phi_U(x, g) = g \cdot s(x)\)                             |
+| local section (gauge)                   | \(s(x)\)                       | \(s\)                                                       |
+| angular momentum                        | \(M(q)\,dq\)                   | \(J\), \(\mathfrak{g}^*\)-valued 1-form on \(Q\)            |
+| locked inertia                          | \(I(x)\), \(I(x, g)\)          | \(\mathbb{I}(q)\); in a gauge \(I(x) = \mathbb{I}(s(x))\)   |
+| momentum of the standard pose           | \(m(x)\,dx\)                   | \(m = s^*J\)                                                |
+| body angular velocity                   | \(g^{-1}dg\)                   | \(\theta^L(\dot g)\)                                        |
+| connection 1-form on \(Q\)              | \((dg + g\Gamma)g^{-1}\)       | \(\mathcal{A} = \mathbb{I}^{-1}J\)                          |
+| local connection form (Yang–Mills field) | \(\Gamma = I^{-1}m\)          | \(\Gamma = s^*\mathcal{A}\)                                 |
+| control system                          | \(\dot g = -g\,\Gamma(x)(u)\)  | \(\theta^L(\dot g) = -\Gamma_x(u)\), or \(\dot q = u^H\)    |
+| angular velocity                        | \(\omega\)                     | \(\omega\)                                                  |
+
+* Across the literature (to check against the books)
+
+Entries marked ? need checking before publication.
+
+| Object                     | Ours                                   | Physics                         | Schuller                       | Tu (GTM 275)            | Bleecker                        |
+|----------------------------+----------------------------------------+---------------------------------+--------------------------------+-------------------------+---------------------------------|
+| action                     | left (as Montgomery)                   | ?                               | right                          | right                   | right?                          |
+| connection 1-form          | \(\mathcal{A}\)                        | rarely used                     | \(\omega\)                     | \(\omega\)              | \(\omega\)                      |
+| local section              | \(s\)                                  | gauge                           | \(\sigma\)                     | \(s_\alpha\)?           | \(\sigma_u\)?                   |
+| local connection form      | \(\Gamma = s^*\mathcal{A}\)            | \(A_\mu\), gauge potential      | \(\omega^U = \sigma^*\omega\), Yang–Mills field | \(\omega_\alpha\)? | \(\omega_u = \sigma_u^*\omega\) |
+| curvature                  | \(\mathcal{F}\), local \(F = s^*\mathcal{F}\) | \(F_{\mu\nu}\), field strength | \(\Omega\)                  | \(\Omega\)              | \(\Omega\)?                     |
+| fundamental vector field   | \(\underline{\xi}\); code: =fundamentalVectorField ξ= | generator | \(X^\xi\)                      | \(\underline{\xi}\)     | ?                               |
+| horizontal lift            | \(X^H\)                                | —                               | \(\mathrm{hor}\)               | \(\tilde X\)?           | ?                               |
+| Maurer–Cartan form         | \(\theta^L\)                           | \(g^{-1}dg\)                    | \(\Xi\)?                       | \(\theta\)?             | ?                               |
+
+* Choice of notation (draft, to rewrite in your own words)
+
+Differential geometry has been described as the study of things that are invariant under changes of notation. These are the choices made here and the reasons for them.
+
+- \(\mathcal{A}\) for the connection 1-form, because \(\omega\) is needed for angular velocity. This follows the geometric mechanics literature.
+- \(\Gamma = s^*\mathcal{A}\) for the local connection form (Schuller's Yang–Mills field), as in Montgomery.
+- \(\underline{\xi}\) for the fundamental vector field of \(\xi \in \mathfrak{g}\), as in Tu. Kobayashi–Nomizu's \(\xi^*\) would give the star three meanings (fundamental vector field, dual space, pullback). Schuller's \(X^\xi\) would clash with \(X^H\) and \(X^V\).
+- \(X^H\) and \(X^V\) for horizontal and vertical parts, as in Nakahara.
+- \(\xi, \eta, \zeta\) for elements of \(\mathfrak{g}\) and \(\mu\) for elements of \(\mathfrak{g}^*\), leaving \(A, B, C\) free.
+- A left action, as in Montgomery, so that his formulas can be compared line by line. Kobayashi–Nomizu and Tu use a right action.
+
+* Notes
+
+- Each author's notation is shown applied to our letters: Lie algebra elements are \(\xi, \eta, \zeta \in \mathfrak{g}\), elements of the dual are \(\mu \in \mathfrak{g}^*\). Kobayashi–Nomizu write \(\xi^*\) for the fundamental vector field.
+
+- Lee's books do not treat principal connections, so he is left out.
+- With a right action, \(\mathrm{Ad}_g\) becomes \(\mathrm{Ad}_{g^{-1}}\) and the gauge formula becomes \(\mathcal{A} = \mathrm{Ad}_{g^{-1}}\Gamma + \theta^L\).
+- \(\omega\) is kept for angular velocity, which is why the connection is \(\mathcal{A}\).
