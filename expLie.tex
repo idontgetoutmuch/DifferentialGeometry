@@ -34,7 +34,12 @@ aids clarity.
 \begin{lemma}[Left translation preserves integral curves]
 \label{lem:left_translate}
 If $\gamma_v : \mathbb{R} \to G$ is an integral curve of $X_v$, then so is $t \mapsto g
-\cdot \gamma_v(t)$ for any $g \in G$.
+\cdot \gamma_v(t)$ for any $g \in G$.%
+\footnote{Meinrenken proves this inline in the proof of Theorem~4.1: ``If $\gamma(t)$,
+$t \in J \subset \mathbb{R}$ is an integral curve of a left-invariant vector field $\xi^L$,
+then its left translates $a\gamma(t)$ are again integral curves.'' In our formalisation this
+becomes a separate lemma, as it is also needed for the restricted version on open intervals
+used in the global existence argument.}
 \end{lemma}
 
 \begin{proof}
@@ -125,7 +130,8 @@ The map $(g, v) \mapsto \langle g, d(L_g)_e(v)\rangle \in TG$ is smooth.
 \end{lemma}
 
 \begin{proof}
-The derivative of the multiplication map $\mu : G \times G \to G$ at $(g, e)$ splits as
+By linearity of the derivative, the derivative of the multiplication map $\mu : G \times G
+\to G$ at $(g, e)$ splits as
 \[
 d\mu_{(g,e)}(u, v) = d\mu_{(g,e)}(u, 0) + d\mu_{(g,e)}(0, v).
 \]

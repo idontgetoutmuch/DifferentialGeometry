@@ -1,0 +1,36 @@
+#+TITLE: Frames and cats: post plan (draft)
+
+* Outline
+
+1. Frenet frame along a space curve.
+2. Other orthonormal frames: why that one?
+3. The Bishop frame: the frame that does not twist about the tangent.
+4. The group: \(SO(2)\) rotating frames in the normal plane.
+5. Klein, Cartan, Ehresmann: the principal \(SO(2)\)-bundle of normal frames, with Frenet as a gauge and Bishop as horizontal.
+6. Torsion as the Yang–Mills field; the Bishop frame's holonomy round a closed curve.
+7. Holonomy as area: the tangent indicatrix on \(S^2\), Foucault's pendulum, the optical fibre (Tomita–Chiao).
+8. The same structure with \(SO(3)\) and zero angular momentum: the falling cat (non-abelian).
+
+* Dictionary
+
+| Object                   | General principal bundle                         | Framed curve                                                       | Falling cat                                                    |
+|--------------------------+--------------------------------------------------+--------------------------------------------------------------------+----------------------------------------------------------------|
+| total space              | \(P\)                                            | points of \(\gamma\) with an orthonormal normal frame \((N_1, N_2)\) | configurations \(Q\)                                           |
+| base                     | \(M\)                                            | the curve, parameter \(s\)                                         | shape space \(S = Q/SO(3)\)                                    |
+| group, action            | \(G\)                                            | \(SO(2)\), right action: rotate the frame in the normal plane      | \(SO(3)\), left action: rotate the whole cat                   |
+| fundamental vector field | \(\underline{\xi}\)                              | \((0, \omega N_2, -\omega N_1)\): spin the frame about \(T\)        | rigid rotation, \(\underline{\xi}(q)(a) = \xi\, q(a)\)          |
+| connection 1-form        | \(\mathcal{A}\), with \(\mathcal{A}(\underline{\xi}) = \xi\) | \(\mathcal{A} = N_1' \cdot N_2\), the twist rate            | \(\mathcal{A} = \mathbb{I}^{-1} J\)                             |
+| horizontal               | \(\ker \mathcal{A}\)                             | Bishop frame: \(N_1' \cdot N_2 = 0\)                               | zero angular momentum                                          |
+| a gauge                  | local section \(s\)                              | Frenet frame \((N, B)\), defined where the curvature is nonzero    | a standard pose \(s(x)\)                                       |
+| Yang–Mills field         | \(\Gamma = s^*\mathcal{A}\)                      | \(\Gamma = \tau\, ds\), the torsion                                | \(\Gamma = I^{-1} m\) (Montgomery)                             |
+| gauge transformation     | \(\Gamma \mapsto \mathrm{Ad}_{g^{-1}}\Gamma + g^{-1}dg\) | Frenet to Bishop: rotate by \(\theta = \int \tau\, ds\); \(\mathrm{Ad}\) trivial | non-abelian: \(\mathrm{Ad}\) matters                  |
+| curvature                | \(\mathcal{F} = d\mathcal{A} + \tfrac12[\mathcal{A}, \mathcal{A}]\) | zero: the base is one-dimensional                    | nonzero on the two-dimensional shape space                     |
+| holonomy                 | horizontal lift of a loop                        | round a closed curve: rotation by \(\oint \tau\, ds\) (mod \(2\pi\)) | the net reorientation                                        |
+
+* Notes
+
+- Holonomy as area. The normal plane at \(\gamma(s)\) is the tangent plane of \(S^2\) at \(T(s)\), so the bundle of normal frames is the pullback, along the tangent indicatrix \(T : S^1 \to S^2\), of the frame bundle of the round sphere, and Bishop transport is Levi-Civita transport on \(S^2\) along \(T(s)\). By Gauss–Bonnet, the holonomy round a closed curve is \(2\pi\) minus the area enclosed by \(T(s)\), mod \(2\pi\). This is where the curvature lives: on the sphere, not on the curve.
+- Foucault: the same with the latitude circle in place of the tangent indicatrix.
+- Sides: frames are naturally acted on from the right (Kobayashi–Nomizu, Tu); the cat follows Montgomery's left action. With a left action, \(\mathrm{Ad}_g\) replaces \(\mathrm{Ad}_{g^{-1}}\).
+- Signs in the fundamental vector field depend on the orientation convention for \(SO(2)\); check against \(\mathcal{A}(\underline{\xi}) = \omega\).
+

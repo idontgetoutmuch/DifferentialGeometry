@@ -1,5 +1,5 @@
 #+TITLE: Montgomery §3 in coordinate-free notation
-#+STARTUP: latexpreview
+# #+STARTUP: latexpreview
 
 * Data
 
@@ -58,3 +58,128 @@ so, using the two properties of \(\mathcal{A}\),
 - \(\mathcal{A}\) rather than \(\omega\), which is kept for angular velocity.
 - Left action, as in Montgomery. With Kobayashi–Nomizu's right action, replace \(g\) by \(g^{-1}\): \(\mathrm{Ad}_g\) becomes \(\mathrm{Ad}_{g^{-1}}\), and the gauge formula becomes \(\mathcal{A} = \mathrm{Ad}_{g^{-1}}\Gamma + \theta^L\).
 - Montgomery calls \(g^{-1}dg\) right-invariant; it satisfies \((L_h)^*\theta^L = \theta^L\), so it is the left-invariant form.
+
+* Whatever
+
+** Whateverr
+
+*** Whateverrr
+
+**** Fundamental vector fields
+
+For a Lie group \(G\) acting on a manifold \(M\), with the action
+written \(g \triangleright m\), the fundamental vector field of \(\xi
+\in \mathfrak{g}\) is
+
+\[
+\underline{\xi}(m) = \frac{d}{dt}\Big|_{t=0} \exp(t\xi) \triangleright m.
+\]
+
+**** Rotations
+
+From now on \(G = SO(3)\), the real \(3 \times 3\) matrices with \(g^T
+g = I\) and \(\det g = 1\). Its Lie algebra \(\mathfrak{so}(3)\) is
+the skew-symmetric matrices, \(\exp\) is the matrix exponential, and
+\(\cdot\) always means the dot product. Every \(\xi \in
+\mathfrak{so}(3)\) has the form
+
+\[
+\xi = \begin{pmatrix} 0 & -w_3 & w_2 \\ w_3 & 0 & -w_1 \\ -w_2 & w_1 & 0 \end{pmatrix}
+\]
+
+for a unique \(w \in \mathbb{R}^3\), and multiplying out gives \(\xi x
+= w \times x\). Since \(\xi w = 0\), \(w\) points along the axis of
+rotation, and its length is the rate.
+
+**3. Configurations.** Model the cat as point masses \(m_1, \dots, m_N\). A configuration is a list of positions \(q = (r_1, \dots, r_N)\), each in \(\mathbb{R}^3\) and measured from the centre of mass, so \(\sum_k m_k\, r_k = 0\). The joints determine which configurations are allowed, and these form \(Q\). We assume rotating an allowed configuration gives another allowed one. A tangent vector \(v \in T_qQ\) is a list of velocities \((v_1, \dots, v_N)\). \(SO(3)\) acts on \(Q\) by rotating every particle, \(g \triangleright (r_1, \dots, r_N) = (g r_1, \dots, g r_N)\).
+
+**4. The fundamental vector field is the velocity.** Rotating the cat rigidly with angular velocity \(\xi\) moves it along the curve of configurations \(t \mapsto \exp(t\xi) \triangleright q\). By the definition, \(\underline{\xi}(q)\) is the velocity of that curve at \(t = 0\). Differentiating each component, particle \(k\) moves with velocity
+\[
+\underline{\xi}(q)_k = \frac{d}{dt}\Big|_{t=0} \exp(t\xi)\, r_k = \xi\, r_k = w \times r_k.
+\]
+Its speed is \(|w|\) times the distance of \(r_k\) from the axis.
+
+**5. The kinetic metric.** The kinetic energy of a motion \(v\) is \(\tfrac12 \sum_k m_k\, v_k \cdot v_k\). It comes from the inner product
+\[
+\langle u, v \rangle_q = \sum_k m_k\, u_k \cdot v_k.
+\]
+Rotations preserve it, because \(gu \cdot gv = u \cdot v\) for \(g \in SO(3)\).
+
+**6. Angular momentum.** We define
+\[
+J_q(v)(\xi) = \langle v, \underline{\xi}(q) \rangle_q = \sum_k m_k\, v_k \cdot \xi\, r_k.
+\]
+This is linear in \(v\) and in \(\xi\), so \(J_q(v) \in \mathfrak{so}(3)^*\). It measures how far the motion \(v\) lines up, in the kinetic metric, with the rigid rotation \(\underline{\xi}(q)\). Using \(\xi x = w \times x\) and \(u \cdot (w \times x) = w \cdot (x \times u)\),
+\[
+J_q(v)(\xi) = w \cdot \sum_k m_k\, r_k \times v_k.
+\]
+For the actual motion \(v = \dot q\), the sum is the familiar angular momentum about the centre of mass, \(L = \sum_k m_k\, r_k \times \dot r_k\). So \(J_q(\dot q)(\xi) = w \cdot L\), the component of \(L\) along \(w\).[^n]
+
+**7. Conservation.** The Lagrangian \(\mathcal{L} = T\) on \(Q\) is invariant under rotations, and \(\partial \mathcal{L} / \partial \dot q\) applied to \(\underline{\xi}(q)\) is \(\langle \dot q, \underline{\xi}(q) \rangle_q = J_q(\dot q)(\xi)\). By Noether's theorem [Marsden–Ratiu, Theorem …], \(J_{q(t)}(\dot q(t))\) is constant along every motion. Treating the joints as defining \(Q\) assumes they're ideal: the joint forces do no work. For a cat dropped from rest, \(J = 0\) throughout.
+
+**8. Continuous bodies.** For a cat with a continuous mass distribution, label its material points by \(a \in \mathcal{B}\), with mass measure \(m\). A configuration is a map \(q : \mathcal{B} \to \mathbb{R}^3\), and every sum \(\sum_k m_k\, (\cdots)_k\) becomes an integral \(\int_{\mathcal{B}} (\cdots)(a)\, dm(a)\). For example,
+\[
+\langle u, v \rangle_q = \int_{\mathcal{B}} u(a) \cdot v(a)\, dm(a), \qquad L = \int_{\mathcal{B}} q(a) \times \dot q(a)\, dm(a).
+\]
+The argument is unchanged. Point masses are the case where \(m\) is a sum of point masses.
+
+[^n]: In \(n\) dimensions there is no cross product, and angular momentum is a bivector rather than a vector. With \(\mathfrak{so}(n)\) the skew-symmetric \(n \times n\) matrices, the same computation gives
+\[
+J_q(v)(\xi) = \tfrac12 \operatorname{tr}(\xi M), \qquad M = \sum_k m_k\, \big(r_k v_k^T - v_k r_k^T\big),
+\]
+where \(M\), equivalently \(\sum_k m_k\, r_k \wedge v_k\), records a plane of rotation and a magnitude. Only in three dimensions does a plane have a unique perpendicular axis: the Hodge star identifies bivectors with vectors, taking \(r \wedge v\) to \(r \times v\), and \(M\) becomes \(L = \sum_k m_k\, r_k \times v_k\).
+
+* Mark II
+
+Yes, concrete before general is the better order here. Readers recognise \(L = \sum_k m_k\, r_k \times \dot r_k\) at once, and the integral then reads as "the same with a continuous mass distribution".
+
+I'd go one step further than inserting it after (5): do steps 3 to 7 entirely with point masses, then generalise in one short closing step. Sums are easier to read than \(\int_{\mathcal{B}} \cdots\, dm\), and nothing in the argument needs a continuum. Here's that version:
+
+**1. Fundamental vector fields.** For a Lie group \(G\) acting on a manifold \(M\), with the action written \(g \triangleright m\), the fundamental vector field of \(\xi \in \mathfrak{g}\) is
+\[
+\underline{\xi}(m) = \frac{d}{dt}\Big|_{t=0} \exp(t\xi) \triangleright m.
+\]
+
+**2. Rotations.** From now on \(G = SO(3)\), the real \(3 \times 3\) matrices with \(g^T g = I\) and \(\det g = 1\). Its Lie algebra \(\mathfrak{so}(3)\) is the skew-symmetric matrices, \(\exp\) is the matrix exponential, and \(\cdot\) always means the dot product. Every \(\xi \in \mathfrak{so}(3)\) has the form
+\[
+\xi = \begin{pmatrix} 0 & -w_3 & w_2 \\ w_3 & 0 & -w_1 \\ -w_2 & w_1 & 0 \end{pmatrix}
+\]
+for a unique \(w \in \mathbb{R}^3\), and multiplying out gives \(\xi x = w \times x\). Since \(\xi w = 0\), \(w\) points along the axis of rotation, and its length is the rate.
+
+**3. Configurations.** Model the cat as point masses \(m_1, \dots, m_N\). A configuration is a list of positions \(q = (r_1, \dots, r_N)\), each in \(\mathbb{R}^3\) and measured from the centre of mass, so \(\sum_k m_k\, r_k = 0\). The joints determine which configurations are allowed, and these form \(Q\). We assume rotating an allowed configuration gives another allowed one. A tangent vector \(v \in T_qQ\) is a list of velocities \((v_1, \dots, v_N)\). \(SO(3)\) acts on \(Q\) by rotating every particle, \(g \triangleright (r_1, \dots, r_N) = (g r_1, \dots, g r_N)\).
+
+**4. The fundamental vector field is the velocity.** Rotating the cat rigidly with angular velocity \(\xi\) moves it along the curve of configurations \(t \mapsto \exp(t\xi) \triangleright q\). By the definition, \(\underline{\xi}(q)\) is the velocity of that curve at \(t = 0\). Differentiating each component, particle \(k\) moves with velocity
+\[
+\underline{\xi}(q)_k = \frac{d}{dt}\Big|_{t=0} \exp(t\xi)\, r_k = \xi\, r_k = w \times r_k.
+\]
+Its speed is \(|w|\) times the distance of \(r_k\) from the axis.
+
+**5. The kinetic metric.** The kinetic energy of a motion \(v\) is \(\tfrac12 \sum_k m_k\, v_k \cdot v_k\). It comes from the inner product
+\[
+\langle u, v \rangle_q = \sum_k m_k\, u_k \cdot v_k.
+\]
+Rotations preserve it, because \(gu \cdot gv = u \cdot v\) for \(g \in SO(3)\).
+
+**6. Angular momentum.** We define
+\[
+J_q(v)(\xi) = \langle v, \underline{\xi}(q) \rangle_q = \sum_k m_k\, v_k \cdot \xi\, r_k.
+\]
+This is linear in \(v\) and in \(\xi\), so \(J_q(v) \in \mathfrak{so}(3)^*\). It measures how far the motion \(v\) lines up, in the kinetic metric, with the rigid rotation \(\underline{\xi}(q)\). Using \(\xi x = w \times x\) and \(u \cdot (w \times x) = w \cdot (x \times u)\),
+\[
+J_q(v)(\xi) = w \cdot \sum_k m_k\, r_k \times v_k.
+\]
+For the actual motion \(v = \dot q\), the sum is the familiar angular momentum about the centre of mass, \(L = \sum_k m_k\, r_k \times \dot r_k\). So \(J_q(\dot q)(\xi) = w \cdot L\), the component of \(L\) along \(w\).[^n]
+
+**7. Conservation.** The Lagrangian \(\mathcal{L} = T\) on \(Q\) is invariant under rotations, and \(\partial \mathcal{L} / \partial \dot q\) applied to \(\underline{\xi}(q)\) is \(\langle \dot q, \underline{\xi}(q) \rangle_q = J_q(\dot q)(\xi)\). By Noether's theorem [Marsden–Ratiu, Theorem …], \(J_{q(t)}(\dot q(t))\) is constant along every motion. Treating the joints as defining \(Q\) assumes they're ideal: the joint forces do no work. For a cat dropped from rest, \(J = 0\) throughout.
+
+**8. Continuous bodies.** For a cat with a continuous mass distribution, label its material points by \(a \in \mathcal{B}\), with mass measure \(m\). A configuration is a map \(q : \mathcal{B} \to \mathbb{R}^3\), and every sum \(\sum_k m_k\, (\cdots)_k\) becomes an integral \(\int_{\mathcal{B}} (\cdots)(a)\, dm(a)\). For example,
+\[
+\langle u, v \rangle_q = \int_{\mathcal{B}} u(a) \cdot v(a)\, dm(a), \qquad L = \int_{\mathcal{B}} q(a) \times \dot q(a)\, dm(a).
+\]
+The argument is unchanged. Point masses are the case where \(m\) is a sum of point masses.
+
+[^n]: In \(n\) dimensions there is no cross product, and angular momentum is a bivector rather than a vector. With \(\mathfrak{so}(n)\) the skew-symmetric \(n \times n\) matrices, the same computation gives
+\[
+J_q(v)(\xi) = \tfrac12 \operatorname{tr}(\xi M), \qquad M = \sum_k m_k\, \big(r_k v_k^T - v_k r_k^T\big),
+\]
+where \(M\), equivalently \(\sum_k m_k\, r_k \wedge v_k\), records a plane of rotation and a magnitude. Only in three dimensions does a plane have a unique perpendicular axis: the Hodge star identifies bivectors with vectors, taking \(r \wedge v\) to \(r \times v\), and \(M\) becomes \(L = \sum_k m_k\, r_k \times v_k\).
