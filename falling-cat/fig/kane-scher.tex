@@ -1,0 +1,55 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,calc}
+% Kane--Scher two-cylinder cat (original drawing).
+% Two identical cylinders joined at the spine joint O; the spine bends
+% (angle between the axes) but does not twist; each half can spin
+% about its own axis.
+\begin{document}
+\begin{tikzpicture}[
+  lab/.style={font=\small},
+  spin/.style={magenta!80!black, thick, -{Stealth[length=5pt]}},
+  leg/.style={black, line width=1.6pt, line cap=round}
+]
+  \def\len{3.0}   % cylinder length
+  \def\rad{0.55}  % cylinder radius
+  \def\bend{25}   % each axis tilted by this from horizontal
+
+  \coordinate (O) at (0,0);
+
+  % one cylinder: from O along direction \ang, drawn as a rotated scope
+  \newcommand{\cyl}[5]{% #1 angle, #2 fill, #3 end fill, #4 label
+    \begin{scope}[rotate=#1, yscale=#5]
+      \fill[#2] (0.15,-\rad) rectangle (\len,\rad);
+      \fill[#3] (\len,0) ellipse [x radius=0.18, y radius=\rad];
+      \draw (0.15,-\rad) -- (\len,-\rad) (0.15,\rad) -- (\len,\rad);
+      \draw (\len,0) ellipse [x radius=0.18, y radius=\rad];
+      \draw[densely dashed, black!60] (0,0) -- (\len+0.9,0);
+      % legs on the belly side
+      \draw[leg] (\len-0.7,-\rad) -- ++(0,-0.45);
+      \draw[leg] (\len-1.05,-\rad) -- ++(0,-0.45);
+      % spin about own axis
+      \draw[spin] (\len+0.55,0.42) arc[start angle=90, end angle=320, x radius=0.16, y radius=0.42];
+    \end{scope}}
+
+  \cyl{180-\bend}{orange!35}{orange!55}{front half}{-1}
+  \cyl{\bend}{teal!25}{teal!45}{back half}{1}
+
+  \node[lab, rotate=-\bend] at ($(180-\bend:2.0)+(90-\bend:0.27)$) {front half};
+  \node[lab, rotate=\bend] at ($(\bend:2.0)+(90+\bend:0.27)$) {back half};
+
+  % joint
+  \fill (O) circle (2.2pt);
+  \node[lab, below=4pt] at (O) {spine joint};
+
+  % bend angle between axes
+  \draw[black!70] (180-\bend:0.75) arc[start angle=180-\bend, end angle=\bend, radius=0.75];
+  \node[lab] at (90:1.0) {bend};
+
+  % labels
+  \node[lab, magenta!80!black, align=center] at (0,2.3) {each half spins\\about its own axis};
+  \node[font=\footnotesize, align=center] at (0,-1.6)
+    {two identical cylinders; the spine bends but does not twist\\
+     shape: the bend and how the two halves are spun, subject to the no-twist condition};
+\end{tikzpicture}
+\end{document}

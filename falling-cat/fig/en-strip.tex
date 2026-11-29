@@ -1,0 +1,72 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[leg/.style={line width=2pt, line cap=round}]
+\draw[black!25, rounded corners=3pt] (-0.98,-1.25) rectangle (0.98,1.25);
+\draw[black!60, fill=white] (-0.450,0) circle (0.22);
+\draw[leg, orange!80!black] (-0.450,0) -- ++(90.00:0.820);
+\node[font=\scriptsize] at (-0.790,-0.3) {F};
+\draw[black!60, fill=white] (0.450,0) circle (0.22);
+\draw[leg, blue!60!black] (0.450,0) -- ++(90.00:0.820);
+\node[font=\scriptsize] at (0.110,-0.3) {H};
+\node[font=\small, align=center, anchor=north] at (0.00,-1.35) {start};
+\draw[black!25, rounded corners=3pt] (1.12,-1.25) rectangle (3.08,1.25);
+\draw[black!60, fill=white] (1.650,0) circle (0.22);
+\draw[leg, orange!80!black] (1.650,0) -- ++(90.00:0.430);
+\node[font=\scriptsize] at (1.310,-0.3) {F};
+\draw[black!60, fill=white] (2.550,0) circle (0.22);
+\draw[leg, blue!60!black] (2.550,0) -- ++(90.00:0.820);
+\node[font=\scriptsize] at (2.210,-0.3) {H};
+\node[font=\small, align=center, anchor=north] at (2.10,-1.35) {tuck front};
+\draw[black!25, rounded corners=3pt] (3.22,-1.25) rectangle (5.18,1.25);
+\draw[black!60, fill=white] (3.750,0) circle (0.22);
+\draw[leg, orange!80!black] (3.750,0) -- ++(192.56:0.430);
+\node[font=\scriptsize] at (3.410,-0.3) {F};
+\draw[black!60, fill=white] (4.650,0) circle (0.22);
+\draw[leg, blue!60!black] (4.650,0) -- ++(77.44:0.820);
+\node[font=\scriptsize] at (4.310,-0.3) {H};
+\node[font=\small, align=center, anchor=north] at (4.20,-1.35) {twisting};
+\draw[black!25, rounded corners=3pt] (5.32,-1.25) rectangle (7.28,1.25);
+\draw[black!60, fill=white] (5.850,0) circle (0.22);
+\draw[leg, orange!80!black] (5.850,0) -- ++(295.13:0.430);
+\node[font=\scriptsize] at (5.510,-0.3) {F};
+\draw[black!60, fill=white] (6.750,0) circle (0.22);
+\draw[leg, blue!60!black] (6.750,0) -- ++(64.87:0.820);
+\node[font=\scriptsize] at (6.410,-0.3) {H};
+\node[font=\small, align=center, anchor=north] at (6.30,-1.35) {twisted};
+\draw[black!25, rounded corners=3pt] (7.42,-1.25) rectangle (9.38,1.25);
+\draw[black!60, fill=white] (7.950,0) circle (0.22);
+\draw[leg, orange!80!black] (7.950,0) -- ++(295.13:0.820);
+\node[font=\scriptsize] at (7.610,-0.3) {F};
+\draw[black!60, fill=white] (8.850,0) circle (0.22);
+\draw[leg, blue!60!black] (8.850,0) -- ++(64.87:0.430);
+\node[font=\scriptsize] at (8.510,-0.3) {H};
+\node[font=\small, align=center, anchor=north] at (8.40,-1.35) {swap legs};
+\draw[black!25, rounded corners=3pt] (9.52,-1.25) rectangle (11.48,1.25);
+\draw[black!60, fill=white] (10.050,0) circle (0.22);
+\draw[leg, orange!80!black] (10.050,0) -- ++(282.56:0.820);
+\node[font=\scriptsize] at (9.710,-0.3) {F};
+\draw[black!60, fill=white] (10.950,0) circle (0.22);
+\draw[leg, blue!60!black] (10.950,0) -- ++(167.44:0.430);
+\node[font=\scriptsize] at (10.610,-0.3) {H};
+\node[font=\small, align=center, anchor=north] at (10.50,-1.35) {untwisting};
+\draw[black!25, rounded corners=3pt] (11.62,-1.25) rectangle (13.58,1.25);
+\draw[black!60, fill=white] (12.150,0) circle (0.22);
+\draw[leg, orange!80!black] (12.150,0) -- ++(270.00:0.820);
+\node[font=\scriptsize] at (11.810,-0.3) {F};
+\draw[black!60, fill=white] (13.050,0) circle (0.22);
+\draw[leg, blue!60!black] (13.050,0) -- ++(270.00:0.430);
+\node[font=\scriptsize] at (12.710,-0.3) {H};
+\node[font=\small, align=center, anchor=north] at (12.60,-1.35) {untwisted};
+\draw[black!25, rounded corners=3pt] (13.72,-1.25) rectangle (15.68,1.25);
+\draw[black!60, fill=white] (14.250,0) circle (0.22);
+\draw[leg, orange!80!black] (14.250,0) -- ++(270.00:0.820);
+\node[font=\scriptsize] at (13.910,-0.3) {F};
+\draw[black!60, fill=white] (15.150,0) circle (0.22);
+\draw[leg, blue!60!black] (15.150,0) -- ++(270.00:0.820);
+\node[font=\scriptsize] at (14.810,-0.3) {H};
+\node[font=\small, align=center, anchor=north] at (14.70,-1.35) {legs out};
+\node[font=\small, align=center] at (7.35,-2.45) {end-on views, legs marking each half's belly: \textcolor{orange!80!black}{front} and \textcolor{blue!60!black}{hind};
+upside down at the start, right way up at the end\\
+tucked legs have inertia 0.12 of extended ones, so the twist needed for a half-turn is \(230^\circ\)};
+\end{tikzpicture}\end{document}

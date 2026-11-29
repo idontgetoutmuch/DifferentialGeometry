@@ -1,0 +1,68 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line cap=round,
+  lift/.style={magenta, very thick},
+  fibre/.style={black!60, thick},
+  plane/.style={teal!70!black, fill=teal!15, fill opacity=0.8},
+  cat/.pic={
+    \fill[white] (0,0) circle (0.28);
+    \draw[thick] (0,0) circle (0.28);
+    \draw[thick, fill=white] (-0.24,0.12) -- (-0.20,0.42) -- (-0.04,0.27);
+    \draw[thick, fill=white] (0.24,0.12) -- (0.20,0.42) -- (0.04,0.27);
+    \fill (-0.10,0.05) circle (0.035);
+    \fill (0.10,0.05) circle (0.035);
+    \fill (0,-0.06) -- (-0.04,-0.02) -- (0.04,-0.02) -- cycle;
+    \draw[thin] (-0.06,-0.08) -- (-0.36,-0.04) (-0.06,-0.10) -- (-0.36,-0.14);
+    \draw[thin] (0.06,-0.08) -- (0.36,-0.04) (0.06,-0.10) -- (0.36,-0.14);
+  }]
+  % lift height: y(u) = 4.4 + 0.8 sin u + 0.0035 (u - 270), u in [270, 630]
+  % ---------- shape space S ----------
+  \draw[black!50, fill=black!4] (-3.4,-1.6) -- (2.6,-1.6) -- (3.6,1.0) -- (-2.4,1.0) -- cycle;
+  \node at (3.0,-1.25) {$S$};
+  \draw[magenta, very thick, ->] plot[domain=270:620, samples=90, variable=\u]
+    ({2.4*cos(\u)}, {0.8*sin(\u)});
+  \fill (0,-0.8) circle (1.6pt) node[below] {$x_0$};
+  \node[magenta] at (-1.2,-1.35) {loop in shape space};
+  % ---------- projection ----------
+  \draw[->, thick] (4.9,3.4) -- node[right] {$\pi$} (4.9,1.4);
+  % ---------- fibres over other points of the loop ----------
+  \foreach \u in {315,25,115,150,220} {
+    \pgfmathsetmacro{\x}{2.4*cos(\u)}
+    \pgfmathsetmacro{\y}{4.4+0.8*sin(\u)+0.0035*(mod(\u-270+360,360))}
+    \draw[fibre] (\x,\y-0.9) -- (\x,\y+0.9);
+  }
+  % ---------- horizontal planes along the lift (tilt varies: curvature) ----------
+  \foreach \u in {315,25,115,150,220,270} {
+    \pgfmathsetmacro{\x}{2.4*cos(\u)}
+    \pgfmathsetmacro{\y}{4.4+0.8*sin(\u)+0.0035*(mod(\u-270+360,360))}
+    \pgfmathsetmacro{\ay}{0.16*sin(\u)}
+    \draw[plane] (\x-0.42-0.22,\y-\ay-0.13) -- (\x+0.42-0.22,\y+\ay-0.13)
+                 -- (\x+0.42+0.22,\y+\ay+0.13) -- (\x-0.42+0.22,\y-\ay+0.13) -- cycle;
+  }
+  % ---------- the fibre over x0 ----------
+  \draw[black!80, very thick] (0,2.8) -- (0,6.3);
+  \node[anchor=south] at (0,6.3) {$\pi^{-1}(x_0)\cong G$};
+  % ---------- the horizontal lift ----------
+  \draw[lift, ->] plot[domain=270:630, samples=140, variable=\u]
+    ({2.4*cos(\u)}, {4.4+0.8*sin(\u)+0.0035*(\u-270)});
+  \fill[magenta] (0,3.6) circle (2pt) node[below left, black] {$q_0$};
+  \fill[magenta] (0,4.86) circle (2pt) node[right, black] {$q_1$};
+  % ---------- the cat's orientation along the lift: starts upside down, turns steadily, ends upright ----------
+  \foreach \u in {315,25,115,150,220,270} {
+    \pgfmathsetmacro{\d}{mod(\u-270+360,360)}
+    \pgfmathsetmacro{\x}{2.4*cos(\u)}
+    \pgfmathsetmacro{\y}{4.4+0.8*sin(\u)+0.0035*\d}
+    \pgfmathsetmacro{\rot}{180-0.5*\d}
+    \pic[scale=0.45, rotate=\rot] at (\x,\y+0.42) {cat};
+  }
+  % at the end of the loop, back over x0: righted
+  \pic[scale=0.45] at (0,5.3) {cat};
+  % ---------- holonomy ----------
+  \draw[<->, thick, blue!70!black] (0.45,3.6) -- (0.45,4.86);
+  % ---------- key ----------
+  \node[align=center] at (0.8,7.7) {\textcolor{magenta}{horizontal lift ($J=0$)}\\
+    \textcolor{blue!70!black}{holonomy $=$ net rotation (here a half-turn)}\\
+    \textcolor{teal!70!black}{horizontal spaces $H_q = \ker J_q$}};
+\end{tikzpicture}
+\end{document}

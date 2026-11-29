@@ -1,0 +1,61 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,calc}
+% Curvature of the Essen--Nordmark cat on the (alpha, psi) plane, with the
+% four-stroke loop. Original drawing.
+% x = 6*alpha/(pi/2), y = 4*psi/pi.
+\begin{document}
+\begin{tikzpicture}[
+  lab/.style={font=\small},
+  loop/.style={magenta!80!black, very thick},
+  stroke/.style={magenta!80!black, very thick, -{Stealth[length=7pt]}},
+  rod/.style={line width=1.4pt, line cap=round}
+]
+  % shading by sin(2 alpha)
+  \foreach \i in {0,...,59}{
+    \pgfmathsetmacro{\op}{0.85*sin(180*(\i+0.5)/60)}
+    \fill[teal!80!black, opacity=\op] ({\i*0.1},0) rectangle ({(\i+1)*0.1},4);
+  }
+  % axes
+  \draw[-{Stealth[length=5pt]}] (0,0) -- (6.6,0) node[right, lab] {\(\alpha\)};
+  \draw[-{Stealth[length=5pt]}] (0,0) -- (0,4.7) node[above right, lab] {\(\psi\) (twist)};
+  \foreach \x/\t in {0/0, 3/{\pi/4}, 6/{\pi/2}} \draw (\x,0) -- (\x,-0.08) node[below, lab] {\(\t\)};
+  \foreach \y/\t in {0/0, 4/\pi} \draw (0,\y) -- (-0.08,\y) node[left, lab] {\(\t\)};
+
+  % the loop: (pi/2,0) -> (pi/2,pi) -> (0,pi) -> (0,0) -> back
+  \draw[loop] (0,0) rectangle (6,4);
+  \draw[stroke] (6,0.6) -- (6,3.4);
+  \draw[stroke] (5.4,4) -- (0.6,4);
+  \draw[stroke] (0,3.4) -- (0,0.6);
+  \draw[stroke] (0.6,0) -- (5.4,0);
+  \node[lab, magenta!80!black, right] at (6.05,2) {1 twist};
+  \node[lab, magenta!80!black, above] at (3,4.05) {2 swap legs};
+  \node[lab, magenta!80!black, left] at (-0.1,2) {3 untwist};
+  \node[lab, magenta!80!black, below] at (3,-0.45) {4 swap back};
+
+  % corner glyphs: front rod (left) and hind rod (right), end-on,
+  % length = leg extension, angle = +-psi/2
+  % #1 position, #2 front length, #3 hind length, #4 half-twist angle
+  \newcommand{\glyph}[4]{
+    \begin{scope}[shift={#1}]
+      \draw[black!30, rounded corners=2pt, fill=white] (-0.75,-0.5) rectangle (0.75,0.5);
+      \draw[rod, orange!80!black] (-0.35,0) -- ++(90+#4:#2) (-0.35,0) -- ++(270+#4:#2*0.45);
+      \draw[rod, blue!60!black]  (0.35,0) -- ++(90-#4:#3) (0.35,0) -- ++(270-#4:#3*0.45);
+      \fill (-0.35,0) circle (1pt) (0.35,0) circle (1pt);
+    \end{scope}}
+  \glyph{(7.2,-0.6)}{0.1}{0.4}{0}
+  \glyph{(7.2,4.6)}{0.1}{0.4}{90}
+  \glyph{(-1.7,4.6)}{0.4}{0.1}{90}
+  \glyph{(-1.7,-0.6)}{0.4}{0.1}{0}
+
+  % key
+  \node[lab, align=left, anchor=north west] at (8.2,4.4)
+    {shading: curvature \(\sin 2\alpha\)\\[2pt]
+     \(\alpha = \pi/2\): \textcolor{orange!80!black}{front} legs in,\\
+     \phantom{\(\alpha = \pi/2\): }\textcolor{blue!60!black}{hind} legs out\\
+     \(\alpha = 0\): the other way round\\[2pt]
+     turn \(= \displaystyle\iint_{\text{loop}} \sin 2\alpha\, d\alpha\, d\psi = \pi\)};
+  \node[font=\footnotesize, align=center] at (3.4,-1.6)
+    {Essén--Nordmark cat: shape space with the scale \(r\) dropped; leg lengths \(\rho_1 = r\cos\alpha\), \(\rho_2 = r\sin\alpha\)};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,41 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,calc}
+% Planar core-plus-two-arms model (original drawing), seen from above.
+\begin{document}
+\begin{tikzpicture}[
+  lab/.style={font=\small},
+  light/.style={circle, fill=orange!80!black, draw=black, inner sep=0pt, minimum size=7pt},
+  pivot/.style={circle, fill=white, draw=black, inner sep=0pt, minimum size=4pt}
+]
+  \def\armlen{1.8}
+  \def\ta{60}
+  \def\tb{150}
+  % core axis (theta = 0 direction)
+  \draw[black!40, dashed] (-3.6,0) -- (3.6,0);
+  % core
+  \draw[fill=blue!15, rounded corners=3pt] (-1.4,-0.45) rectangle (1.4,0.45);
+  \node[lab] at (0,0.2) {core \(M,\ J_0\)};
+  % arms
+  \coordinate (P1) at (1,0);
+  \coordinate (P2) at (-1,0);
+  \draw[thick] (P1) -- ++(\ta:\armlen) node[light] (m1) {};
+  \draw[thick] (P2) -- ++(\tb:\armlen) node[light] (m2) {};
+  \node[pivot] at (P1) {}; \node[pivot] at (P2) {};
+  \node[lab, above right] at (m1) {\(m\)};
+  \node[lab, above left] at (m2) {\(m\)};
+  \node[lab, right] at ($(P1)+(\ta:0.95)$) {\(\ell\)};
+  \node[lab, left] at ($(P2)+(\tb:0.95)$) {\(\ell\)};
+  % angles
+  \draw[-{Stealth[length=4pt]}, black!70] ($(P1)+(0.6,0)$) arc[start angle=0, end angle=\ta, radius=0.6];
+  \node[lab] at ($(P1)+(\ta/2:0.85)$) {\(\theta_1\)};
+  \draw[-{Stealth[length=4pt]}, black!70] ($(P2)+(0.6,0)$) arc[start angle=0, end angle=\tb, radius=0.6];
+  \node[lab] at ($(P2)+(\tb/2:0.85)$) {\(\theta_2\)};
+  % pivot labels
+  \node[lab, below] at ($(P1)+(0,-0.5)$) {pivot \((1,0)\)};
+  \node[lab, below] at ($(P2)+(0,-0.5)$) {pivot \((-1,0)\)};
+  \node[font=\footnotesize, align=center] at (0,-1.6)
+    {seen from above; shape: arm angles \(\theta_1,\theta_2\) measured from the core;\\
+     orientation: the angle of the core in the plane};
+\end{tikzpicture}
+\end{document}

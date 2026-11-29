@@ -1,0 +1,227 @@
+#+TITLE: Frames, pendulums and cats: post plan (draft)
+
+* Outline
+
+Four worked examples, each adding one thing, then a closing section.
+
+1. *Framed curve* (abelian, flat base).
+   1. Frenet frame along a space curve.
+   2. Other orthonormal frames: why that one?
+   3. The Bishop frame: the frame that does not twist about the tangent.
+   4. The group: \(SO(2)\) rotating frames in the normal plane (Klein).
+   5. Cartan: the change of frame as a 1-form in a chosen frame; torsion as the Yang–Mills field in the Frenet gauge.
+   6. Ehresmann: the principal \(SO(2)\)-bundle of normal frames; fundamental vector field, connection form \(\mathcal{A}\), Bishop as horizontal, Frenet as one gauge among many.
+   7. Holonomy round a closed curve. Berry phase: rotation of polarisation in a coiled optical fibre (Tomita–Chiao).
+2. *Foucault's pendulum* (abelian, curved base).
+   1. The frame bundle of the round sphere; Levi-Civita transport as horizontal.
+   2. The compass frame as a gauge; its Yang–Mills field; curvature as the area form.
+   3. Holonomy round a latitude circle, \(2\pi\cos\alpha\) (equivalently, enclosed area). The tangent cone.
+   4. Back to the curve: Bishop transport is Levi-Civita transport along the tangent indicatrix, so the fibre's phase is an area too.
+   5. Geometric phase: the Hannay angle.
+3. *A charge in a magnetic field* (abelian, group \(\mathbb{R}\); flat base, curved connection; after Montgomery 2024, §6).
+   1. The bundle \(\mathbb{R}^3 \to \mathbb{R}^2\), \((x, y, z) \mapsto (x, y)\), with \(\mathbb{R}\) translating \(z\). Here \(\exp(t\xi) = t\xi\), so \(\underline{\xi} = \xi\,\partial_z\): no sines or cosines.
+   2. Connection \(\mathcal{A} = dz - \alpha\), with \(\alpha = A_1\,dx + A_2\,dy\) the vector potential and \(d\alpha = \beta\,dx \wedge dy\) the magnetic field. Changing gauge from \(z = 0\) to \(z = f(x, y)\) sends \(\alpha\) to \(\alpha - df\): the gauge transformation of electromagnetism.
+   3. Holonomy round a loop bounding a region \(R\) is the change in \(z\), \(\oint \alpha = \iint_R \beta\) by Stokes: the enclosed flux.
+   4. A new question, the one the cat also faces: the shortest loop with a given holonomy. With \(\beta\) constant, holonomy is \(\beta\) times the enclosed area, so this is Dido's problem and the answer is a circle. In general, with length measured in the plane, the (normal) extremals are the paths of a charged particle in the field \(\beta\) (Montgomery's equations; quote, don't derive).
+   5. One sentence only: not every shortest path comes from those equations, and whether shortest paths must be smooth is open; see Montgomery 2024.
+4. *The falling cat* (non-abelian, curved base).
+   1. Configurations, shape space, \(SO(3)\).
+   2. Fundamental vector field as rigid rotation; angular momentum \(J\); the mechanical connection \(\mathcal{A} = \mathbb{I}^{-1}J\).
+   3. Zero angular momentum as horizontal; the control system \(\theta^L(\dot g) = -\Gamma(\dot x)\).
+   4. Curvature with the \([\mathcal{A}, \mathcal{A}]\) term; holonomy as the cat's turn. Geometric phase in the sense of Shapere–Wilczek.
+5. *Closing: the same mathematics elsewhere.*
+   - Berry's quantum phase: spin-\(\tfrac12\) in a slowly rotating field; the Hopf bundle \(S^3 \to S^2\) with its monopole connection.
+   - Gauge fields: \(U(1)\), \(SU(2)\), \(SU(3)\); Aharonov–Bohm as a flat connection with holonomy.
+
+* Dictionary
+
+| Object                   | General principal bundle                                    | Framed curve                                                         | Foucault                                                          | Magnetic plane | Falling cat                                              |
+|--------------------------+-------------------------------------------------------------+----------------------------------------------------------------------+-------------------------------------------------------------------+----------------------------------------+----------------------------------------------------------|
+| total space              | \(P\)                                                       | points of \(\gamma\) with an orthonormal normal frame \((N_1, N_2)\) | points of \(S^2\) with an orthonormal tangent frame \((e_1, e_2)\) | \(\mathbb{R}^3\), points \((x, y, z)\) | configurations \(Q\)                                     |
+| base                     | \(M\)                                                       | the curve, parameter \(s\)                                           | the sphere \(S^2\)                                                | the plane \(\mathbb{R}^2\) | shape space \(S = Q/SO(3)\)                              |
+| group, action            | \(G\)                                                       | \(SO(2)\), right: rotate the frame in the normal plane               | \(SO(2)\), right: rotate the frame in the tangent plane           | \((\mathbb{R}, +)\): translate \(z\) | \(SO(3)\), left: rotate the whole cat                    |
+| fundamental vector field | \(\underline{\xi}\)                                         | \((0, \omega N_2, -\omega N_1)\): spin the frame about \(T\)          | \((0, \omega e_2, -\omega e_1)\): spin the frame about the normal  | \(\xi\,\partial_z\) | rigid rotation, \(\underline{\xi}(q)(a) = \xi\, q(a)\)    |
+| connection 1-form        | \(\mathcal{A}\), with \(\mathcal{A}(\underline{\xi}) = \xi\) | \(\mathcal{A} = N_1' \cdot N_2\), the twist rate                     | \(\mathcal{A} = e_1' \cdot e_2\), Levi-Civita                      | \(\mathcal{A} = dz - \alpha\) | \(\mathcal{A} = \mathbb{I}^{-1} J\)                       |
+| horizontal               | \(\ker \mathcal{A}\)                                        | Bishop frame                                                         | parallel transport: the pendulum's plane                          | \(\dot z = A_1 \dot x + A_2 \dot y\) | zero angular momentum                                    |
+| a gauge                  | local section \(s\)                                         | Frenet frame \((N, B)\), where the curvature is nonzero              | compass frame (south, east), off the poles                        | the section \(z = f(x, y)\) | a standard pose \(s(x)\)                                 |
+| Yang–Mills field         | \(\Gamma = s^*\mathcal{A}\)                                 | \(\Gamma = \tau\, ds\), the torsion                                  | \(\Gamma = \pm\cos\theta\, d\varphi\) (sign by orientation)       | \(\Gamma = df - \alpha\); \(-\alpha\) for \(z = 0\) | \(\Gamma = I^{-1} m\) (Montgomery)                       |
+| gauge transformation     | \(\Gamma \mapsto \mathrm{Ad}_{g^{-1}}\Gamma + g^{-1}dg\)    | Frenet to Bishop: rotate by \(\int \tau\, ds\); \(\mathrm{Ad}\) trivial | \(\mathrm{Ad}\) trivial                                          | \(\alpha \mapsto \alpha - df\) | non-abelian: \(\mathrm{Ad}\) matters                      |
+| curvature                | \(\Omega = d\mathcal{A} + \tfrac12[\mathcal{A} \wedge \mathcal{A}]\) (right action) | zero: the base is one-dimensional                            | \(d\Gamma\): the area form (Gauss curvature 1)                    | \(-\beta\, dx \wedge dy\): the magnetic field | \(\Omega = d\mathcal{A} - \tfrac12[\mathcal{A} \wedge \mathcal{A}]\) (left action); an \(\mathrm{ad}(Q)\)-valued 2-form on \(S\), not a (1,3) tensor |
+| holonomy                 | horizontal lift of a loop                                   | round a closed curve: \(\oint \tau\, ds\) (mod \(2\pi\))             | latitude circle: \(2\pi\cos\alpha\), or enclosed area             | enclosed flux \(\iint_R \beta\) | the net reorientation                                    |
+| Berry / geometric phase  |                                                             | polarisation rotation in a coiled fibre (Tomita–Chiao)               | Hannay angle                                                      | Aharonov–Bohm phase (flux) | geometric phase (Shapere–Wilczek)                        |
+
+* Two intuitions to keep
+
+** Why a bundle, and why a torsor
+
+- For one shape, the orientations form a copy of \(SO(3)\) with no identity: a torsor. You can compare two orientations of the same shape (exactly one rotation takes one to the other), but there is no zero orientation.
+- For all shapes at once, a product \(S \times SO(3)\) needs a reference orientation for every shape: a global section. For a realistic cat one exists (backbone and belly directions, Gram–Schmidt), but nothing in the physics picks it. So the configuration space is a product, but not naturally one. Wording (agreed 2026-11-27):
+  #+begin_quote
+  The configuration space is not naturally a product of shape space and a group of orientations: a group has a distinguished element, the identity, and there is no distinguished orientation for the cat. We could choose one for each shape, but nothing in the physics makes that choice for us, so we leave the configuration space as a bundle over the shape space.
+  #+end_quote
+- Bundle versus connection: a product bundle can carry a curved connection (the cat; the magnetic plane). A shape loop lifts to a closed loop for the product connection, not for the cat's. The topological failure to be a product is a separate thing: the frame bundle of \(S^2\) (hairy ball) and the Hopf bundle.
+- Comparison: Baez, "Torsors made easy" (additive examples); the cat is a non-commutative one.
+
+** Curvature is not (1,3) in general
+
+- Convention-free: \(\Omega_q(X, Y) = d\mathcal{A}(X^H, Y^H) = -\mathcal{A}([\tilde X^H, \tilde Y^H])\): the vertical part of the commutator of two zero-angular-momentum shape changes, i.e. the rotation from a small loop of shapes. \(\Omega = 0\) iff \(H\) is integrable (Frobenius), and then the cat cannot turn.
+- Horizontal and equivariant, \(\Omega_{g\cdot q}(g\cdot X, g\cdot Y) = \mathrm{Ad}_g\,\Omega_q(X, Y)\), so it descends to a 2-form on \(S\) with values in \(\mathrm{ad}(Q) = Q \times_{SO(3)} \mathfrak{so}(3)\): the first place the cat needs an associated bundle.
+- In a gauge: \(F = s^*\Omega = d\Gamma - \tfrac12[\Gamma \wedge \Gamma]\), i.e. \(F(X, Y) = d\Gamma(X, Y) - [\Gamma(X), \Gamma(Y)]\); gauge change sends \(F\) to \(\mathrm{Ad}_g F\). Physicists' \(F^a{}_{ij}\): internal index \(a\), shape indices \(i, j\).
+- Sign: the minus is from the left action. Check: the pure gauge \(dg\, g^{-1}\) must be flat, and \(d\theta^R = \tfrac12[\theta^R \wedge \theta^R]\).
+- The (1,3) Riemann tensor is the special case \(E = TM\): \(\mathrm{End}(TM) = T^*M \otimes TM\). For the cat, \(\mathrm{ad}(Q)\) has rank 3 and is unrelated to \(TS\), so input slots and output live in different spaces. The frame bundle (Foucault) is where base and fibre slots coincide; the cat separates them. Historically: Riemann and Christoffel first, Cartan and Ehresmann later, Yang–Mills (1954) where the general notion became physically necessary.
+
+* Curvature 2-form versus the Riemann tensor: the frame bundle
+
+The (1,3) tensor and the 2-form are the same object when the bundle is the frame bundle. Derivation, with the right action (so the \(+\) sign).
+
+*Set-up.* A frame at \(x \in M\) is a linear isomorphism \(u : \mathbb{R}^n \to T_xM\). \(GL(n)\) acts on the right, \(u \cdot a = u \circ a\). A connection \(\nabla\) on \(TM\) corresponds to a \(\mathfrak{gl}(n)\)-valued connection form \(\omega\) on \(F(M)\), with curvature \(\Omega = d\omega + \tfrac12[\omega \wedge \omega]\). We use \(d\omega(X, Y) = X\,\omega(Y) - Y\,\omega(X) - \omega([X, Y])\).
+
+*Step 1: vector fields as equivariant functions.* \(TM = F(M) \times_{GL(n)} \mathbb{R}^n\), \([u, v] \mapsto u(v)\). A vector field \(Z\) on \(M\) corresponds to
+\[
+\hat Z : F(M) \to \mathbb{R}^n, \qquad \hat Z(u) = u^{-1}\big(Z_{\pi(u)}\big), \qquad \hat Z(u \cdot a) = a^{-1}\hat Z(u).
+\]
+
+*Step 2: covariant derivative.* \(\widehat{\nabla_X Z} = X^H(\hat Z)\), where \(X^H\) is the horizontal lift of \(X\) (Kobayashi–Nomizu, Ch. III).
+
+*Step 3: curvature of \(\nabla\).* Applying Step 2 three times,
+\[
+\widehat{R(X, Y)Z} = X^H Y^H \hat Z - Y^H X^H \hat Z - [X, Y]^H \hat Z = \big([X^H, Y^H] - [X, Y]^H\big)\hat Z.
+\]
+
+*Step 4: that vector field is vertical.* \(X^H\) and \(Y^H\) are \(\pi\)-related to \(X\) and \(Y\), so \([X^H, Y^H]\) is \(\pi\)-related to \([X, Y]\), and \(V = [X^H, Y^H] - [X, Y]^H\) projects to zero. Hence \(V = \underline{\xi}\) with
+\[
+\xi = \omega(V) = \omega([X^H, Y^H]) = -d\omega(X^H, Y^H) = -\Omega(X^H, Y^H),
+\]
+using \(\omega(X^H) = \omega(Y^H) = 0\) twice: once to kill the first two terms of \(d\omega\), once to kill the bracket term of \(\Omega\).
+
+*Step 5: a fundamental vector field acting on an equivariant function.*
+\[
+\underline{\xi}(\hat Z)(u) = \frac{d}{dt}\Big|_{t=0} \hat Z\big(u \cdot \exp(t\xi)\big) = \frac{d}{dt}\Big|_{t=0} \exp(-t\xi)\,\hat Z(u) = -\xi\,\hat Z(u).
+\]
+
+*Result.* Combining Steps 3–5,
+\[
+\widehat{R(X, Y)Z}(u) = \Omega_u(X^H_u, Y^H_u)\,\hat Z(u), \qquad\text{i.e.}\qquad R(X, Y) = u \circ \Omega_u(X^H_u, Y^H_u) \circ u^{-1} \in \mathrm{End}(T_xM).
+\]
+The right side does not depend on \(u\): \(\Omega_{u\cdot a} = \mathrm{Ad}_{a^{-1}}\Omega_u = a^{-1}\Omega_u a\), and the \(a\)'s cancel.
+
+*In a local frame.* Take a gauge \(s = (e_1, \dots, e_n)\). Then \(\Gamma = s^*\omega\) is the matrix of connection 1-forms, \(\nabla e_j = e_i\,\Gamma^i{}_j\), and \(F = s^*\Omega = d\Gamma + \Gamma \wedge \Gamma\) (Cartan's second structure equation). Since \(\Omega\) is horizontal, \(\Omega(s_*X, s_*Y) = \Omega(X^H, Y^H)\) at \(u = s(x)\), so
+\[
+R(X, Y)\,e_j = e_i\,F^i{}_j(X, Y), \qquad R^i{}_{jkl} = F^i{}_j(\partial_k, \partial_l).
+\]
+The two indices \(i, j\) are fibre indices (\(\mathfrak{gl}(n)\)) and \(k, l\) are base indices; for the frame bundle both kinds index \(TM\), which is why they can be written as one (1,3) tensor.
+
+*Any associated vector bundle.* Nothing above used \(\mathbb{R}^n\) except as a representation. For \(E = P \times_G V\) with representation \(\rho\), the same steps give \(R^E(X, Y) = u \circ \rho_*\big(\Omega(X^H, Y^H)\big) \circ u^{-1} \in \mathrm{End}(E_x)\). For the cat, \(E = Q \times_{SO(3)} \mathbb{R}^3\) has rank 3 and is not \(TS\), so the same formula gives an \(\mathrm{End}(E)\)-valued 2-form and no (1,3) tensor.
+
+* The fundamental vector field of \(SO(2)\) on frames
+
+Take \(SO(2)\) as the \(2 \times 2\) rotation matrices. Its Lie algebra is the skew-symmetric matrices \(\xi = \omega J\), with
+\[
+J = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}, \qquad J^2 = -I,
+\]
+so splitting the exponential series into even and odd powers gives
+\[
+\exp(t\xi) = \cos(\omega t)\, I + \sin(\omega t)\, J.
+\]
+Write a frame as a row \((N_1\ N_2)\); \(SO(2)\) acts on the right by matrix multiplication. By the definition of the fundamental vector field, and since the derivative of \(\exp(t\xi)\) at \(t = 0\) is \(\xi\),
+\[
+\underline{\xi}(s, N_1, N_2) = \frac{d}{dt}\Big|_{t=0} \big(s,\ (N_1\ N_2)\exp(t\xi)\big) = \big(0,\ (N_1\ N_2)\, \xi\big) = \big(0,\ \omega N_2,\ -\omega N_1\big),
+\]
+because \((N_1\ N_2)\,\omega J = \omega\,(N_2\ \ {-N_1})\). The connection \(\mathcal{A} = N_1' \cdot N_2\) gives \(\mathcal{A}(\underline{\xi}) = \omega N_2 \cdot N_2 = \omega\), as it must. The same computation applies to the tangent frames of the sphere.
+
+* Notes
+
+- Holonomy as area. The normal plane at \(\gamma(s)\) is the tangent plane of \(S^2\) at \(T(s)\), so the bundle of normal frames is the pullback, along the tangent indicatrix \(T : S^1 \to S^2\), of the frame bundle of the round sphere, and Bishop transport is Levi-Civita transport on \(S^2\) along \(T(s)\). By Gauss–Bonnet, the holonomy round a closed curve is \(2\pi\) minus the area enclosed by \(T(s)\), mod \(2\pi\). The curvature lives on the sphere, not on the curve.
+- Foucault in the compass gauge: \(\oint \cos\theta\, d\varphi\) round the latitude circle at co-latitude \(\alpha\) is \(2\pi\cos\alpha\), Marsden–Ratiu's form. The area form, \(2\pi(1 - \cos\alpha)\), differs by a full turn up to sign.
+- Montgomery 2024 says the cat turns "about the axis of her backbone" (p. 1) and later "about her ventral axis" (p. 3). The backbone is right; the ventral axis is perpendicular to it.
+- Energy versus length: minimising \(\int K\,dt\) and minimising length give the same curves at constant speed, since \(\ell^2 \le 2\int K\,dt\) (Cauchy–Schwarz, \(t \in [0,1]\)) with equality exactly at constant speed.
+- Sides: frames are naturally acted on from the right (Kobayashi–Nomizu, Tu); the cat follows Montgomery's left action. With a left action, \(\mathrm{Ad}_g\) replaces \(\mathrm{Ad}_{g^{-1}}\).
+- Signs in the fundamental vector field and in \(\Gamma\) depend on the orientation conventions; fix them once and check \(\mathcal{A}(\underline{\xi}) = \omega\).
+
+* Closing section: particle physics
+
+- Groups: electromagnetism \(U(1)\), weak force \(SU(2)\), strong force \(SU(3)\).
+- The gauge potential \(A_\mu\) is the Yang–Mills field \(\Gamma\); the field strength \(F\) is the curvature; gauge transformations follow \(\Gamma \mapsto \mathrm{Ad}_{g^{-1}}\Gamma + g^{-1}dg\) (=yangMills_transformation=).
+- Holonomy is a Wilson loop. Aharonov–Bohm: a flat \(U(1)\) connection outside a solenoid with holonomy round it, like the framed curve.
+- Non-abelian groups have the \([A, A]\) term, as the cat does; in QCD it makes gluons interact with each other.
+- Differences: the connection is dynamical (Yang–Mills equations), whereas the cat's is fixed by its mass distribution; matter fields live in associated vector bundles.
+- Berry's quantum phase: spin-\(\tfrac12\) in a slowly rotating magnetic field acquires \(-\tfrac12\) times the solid angle swept; geometrically the Hopf bundle \(S^3 \to S^2\) with the monopole connection.
+
+* Figures
+
+** Holonomy
+
+The TikZ source below regenerates =images/holonomy.png= with =C-c C-c= (needs LaTeX loaded for org-babel and ImageMagick); export ignores it and uses the link after it.
+
+#+header: :file images/holonomy.png :results file graphics :exports none :eval never-export
+#+header: :imagemagick yes :iminoptions -density 300 :imoutoptions -flatten
+#+header: :headers '("\\usepackage{tikz}" "\\usetikzlibrary{arrows.meta}")
+#+begin_src latex
+\begin{tikzpicture}[>=Stealth, line cap=round,
+  lift/.style={magenta, very thick},
+  fibre/.style={black!60, thick},
+  plane/.style={teal!70!black, fill=teal!15, fill opacity=0.8},
+  cat/.pic={
+    \fill[white] (0,0) circle (0.28);
+    \draw[thick] (0,0) circle (0.28);
+    \draw[thick, fill=white] (-0.24,0.12) -- (-0.20,0.42) -- (-0.04,0.27);
+    \draw[thick, fill=white] (0.24,0.12) -- (0.20,0.42) -- (0.04,0.27);
+    \fill (-0.10,0.05) circle (0.035);
+    \fill (0.10,0.05) circle (0.035);
+    \fill (0,-0.06) -- (-0.04,-0.02) -- (0.04,-0.02) -- cycle;
+    \draw[thin] (-0.06,-0.08) -- (-0.36,-0.04) (-0.06,-0.10) -- (-0.36,-0.14);
+    \draw[thin] (0.06,-0.08) -- (0.36,-0.04) (0.06,-0.10) -- (0.36,-0.14);
+  }]
+  % lift height: y(u) = 4.4 + 0.8 sin u + 0.0035 (u - 270), u in [270, 630]
+  % ---------- shape space S ----------
+  \draw[black!50, fill=black!4] (-3.4,-1.6) -- (2.6,-1.6) -- (3.6,1.0) -- (-2.4,1.0) -- cycle;
+  \node at (3.0,-1.25) {$S$};
+  \draw[magenta, very thick, ->] plot[domain=270:620, samples=90, variable=\u]
+    ({2.4*cos(\u)}, {0.8*sin(\u)});
+  \fill (0,-0.8) circle (1.6pt) node[below] {$x_0$};
+  \node[magenta] at (-1.2,-1.35) {loop in shape space};
+  % ---------- projection ----------
+  \draw[->, thick] (4.9,3.4) -- node[right] {$\pi$} (4.9,1.4);
+  % ---------- fibres over other points of the loop ----------
+  \foreach \u in {315,25,115,150,220} {
+    \pgfmathsetmacro{\x}{2.4*cos(\u)}
+    \pgfmathsetmacro{\y}{4.4+0.8*sin(\u)+0.0035*(mod(\u-270+360,360))}
+    \draw[fibre] (\x,\y-0.9) -- (\x,\y+0.9);
+  }
+  % ---------- horizontal planes along the lift (tilt varies: curvature) ----------
+  \foreach \u in {315,25,115,150,220,270} {
+    \pgfmathsetmacro{\x}{2.4*cos(\u)}
+    \pgfmathsetmacro{\y}{4.4+0.8*sin(\u)+0.0035*(mod(\u-270+360,360))}
+    \pgfmathsetmacro{\ay}{0.16*sin(\u)}
+    \draw[plane] (\x-0.42-0.22,\y-\ay-0.13) -- (\x+0.42-0.22,\y+\ay-0.13)
+                 -- (\x+0.42+0.22,\y+\ay+0.13) -- (\x-0.42+0.22,\y-\ay+0.13) -- cycle;
+  }
+  % ---------- the fibre over x0 ----------
+  \draw[black!80, very thick] (0,2.8) -- (0,6.3);
+  \node[anchor=south] at (0,6.3) {$\pi^{-1}(x_0)\cong G$};
+  % ---------- the horizontal lift ----------
+  \draw[lift, ->] plot[domain=270:630, samples=140, variable=\u]
+    ({2.4*cos(\u)}, {4.4+0.8*sin(\u)+0.0035*(\u-270)});
+  \fill[magenta] (0,3.6) circle (2pt) node[below left, black] {$q_0$};
+  \fill[magenta] (0,4.86) circle (2pt) node[right, black] {$q_1$};
+  % ---------- the cat's orientation along the lift: starts upside down, turns steadily, ends upright ----------
+  \foreach \u in {315,25,115,150,220,270} {
+    \pgfmathsetmacro{\d}{mod(\u-270+360,360)}
+    \pgfmathsetmacro{\x}{2.4*cos(\u)}
+    \pgfmathsetmacro{\y}{4.4+0.8*sin(\u)+0.0035*\d}
+    \pgfmathsetmacro{\rot}{180-0.5*\d}
+    \pic[scale=0.45, rotate=\rot] at (\x,\y+0.42) {cat};
+  }
+  % at the end of the loop, back over x0: righted
+  \pic[scale=0.45] at (0,5.3) {cat};
+  % ---------- holonomy ----------
+  \draw[<->, thick, blue!70!black] (0.45,3.6) -- (0.45,4.86);
+  % ---------- key ----------
+  \node[align=center] at (0.8,7.7) {\textcolor{magenta}{horizontal lift ($J=0$)}\\
+    \textcolor{blue!70!black}{holonomy $=$ net rotation (here a half-turn)}\\
+    \textcolor{teal!70!black}{horizontal spaces $H_q = \ker J_q$}};
+\end{tikzpicture}
+#+end_src
+
+#+CAPTION: The loop of shapes, its horizontal lift and the holonomy.
+[[file:images/holonomy.png]]

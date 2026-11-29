@@ -1,0 +1,72 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,calc}
+% Essen--Nordmark four-particle cat (original drawing).
+% The axle (spine) runs left to right. Each rod lies in the plane
+% perpendicular to the axle; in-plane direction (cos phi, sin phi)
+% is drawn as phi -> (ix*cos phi, iy*cos phi + sin phi).
+\def\ix{-0.55}
+\def\iy{-0.35}
+\newcommand{\inplane}[3]{($(#1)+({\ix*cos(#2)*#3},{(\iy*cos(#2)+sin(#2))*#3})$)}
+\begin{document}
+\begin{tikzpicture}[
+  axle/.style={black, very thick},
+  rod/.style={black!70, thick},
+  light/.style={circle, fill=orange!80!black, draw=black, inner sep=0pt, minimum size=5pt},
+  heavy/.style={circle, fill=blue!60!black, draw=black, inner sep=0pt, minimum size=10pt},
+  guide/.style={black!35, dashed},
+  lab/.style={font=\small}
+]
+  \def\muv{0.45}
+  % front rod
+  \def\pa{75}  \def\ra{1.7}
+  % hind rod
+  \def\pb{-120} \def\rb{1.1}
+
+  \coordinate (F) at (-2.5,0);
+  \coordinate (H) at (2.5,0);
+
+  % planes of the rods (circles seen obliquely)
+  \foreach \cx in {-2.5, 2.5}{
+    \draw[guide] plot[domain=0:360,samples=80,smooth]
+      ({\ix*cos(\x)*1.9 + \cx}, {(\iy*cos(\x)+sin(\x))*1.9});
+  }
+
+  % axle
+  \draw[axle] (F) -- (H);
+  \node[lab, above] at ($(F)!0.5!(H)$) {axle (spine), length \(L\)};
+
+  % reference direction (phi = 0) at each end
+  \draw[black!50, -{Stealth[length=4pt]}] (F) -- \inplane{F}{0}{1.3};
+  \draw[black!50, -{Stealth[length=4pt]}] (H) -- \inplane{H}{0}{1.3};
+
+  % front rod
+  \draw[rod] \inplane{F}{\pa+180}{\muv*\ra} -- \inplane{F}{\pa}{\ra};
+  \node[light] (m1) at \inplane{F}{\pa}{\ra} {};
+  \node[heavy] (M1) at \inplane{F}{\pa+180}{\muv*\ra} {};
+  \node[lab, above left] at (m1) {\(m\)};
+  \node[lab, below right] at (M1) {\(M\)};
+  \node[lab, left] at \inplane{F}{\pa}{0.85} {\(\rho_1\)};
+  \draw[black!60, -{Stealth[length=4pt]}]
+    plot[domain=0:\pa,samples=30,smooth] ({\ix*cos(\x)*0.7-2.5},{(\iy*cos(\x)+sin(\x))*0.7});
+  \node[lab] at \inplane{F}{\pa/2}{0.98} {\(\phi_1\)};
+
+  % hind rod
+  \draw[rod] \inplane{H}{\pb+180}{\muv*\rb} -- \inplane{H}{\pb}{\rb};
+  \node[light] (m2) at \inplane{H}{\pb}{\rb} {};
+  \node[heavy] (M2) at \inplane{H}{\pb+180}{\muv*\rb} {};
+  \node[lab, right] at (m2) {\(m\)};
+  \node[lab, above right] at (M2) {\(M\)};
+  \node[lab, right] at \inplane{H}{\pb}{0.6} {\(\rho_2\)};
+  \draw[black!60, -{Stealth[length=4pt]}]
+    plot[domain=0:\pb,samples=30,smooth] ({\ix*cos(\x)*0.7+2.5},{(\iy*cos(\x)+sin(\x))*0.7});
+  \node[lab] at \inplane{H}{\pb/2}{1.0} {\(\phi_2\)};
+
+  % labels
+  \node[lab, above] at ($(F)+(0,2.05)$) {front legs};
+  \node[lab, above] at ($(H)+(0,2.05)$) {hind legs};
+  \node[font=\footnotesize, align=center] at (0,-2.55)
+    {heavy mass at distance \(\mu\rho_k\), \(\mu = m/M\), so each rod balances on the axle\\
+     shape: twist \(\psi = \phi_1-\phi_2\) and lengths \(\rho_1,\rho_2\);\quad orientation: \(\phi = \tfrac12(\phi_1+\phi_2)\)};
+\end{tikzpicture}
+\end{document}

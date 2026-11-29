@@ -1,36 +1,78 @@
-#+TITLE: Frames and cats: post plan (draft)
+#+TITLE: Frames, pendulums and cats: post plan (draft)
 
 * Outline
 
-1. Frenet frame along a space curve.
-2. Other orthonormal frames: why that one?
-3. The Bishop frame: the frame that does not twist about the tangent.
-4. The group: \(SO(2)\) rotating frames in the normal plane.
-5. Klein, Cartan, Ehresmann: the principal \(SO(2)\)-bundle of normal frames, with Frenet as a gauge and Bishop as horizontal.
-6. Torsion as the Yang–Mills field; the Bishop frame's holonomy round a closed curve.
-7. Holonomy as area: the tangent indicatrix on \(S^2\), Foucault's pendulum, the optical fibre (Tomita–Chiao).
-8. The same structure with \(SO(3)\) and zero angular momentum: the falling cat (non-abelian).
+Three worked examples, each adding one thing, then a closing section.
+
+1. *Framed curve* (abelian, flat base).
+   1. Frenet frame along a space curve.
+   2. Other orthonormal frames: why that one?
+   3. The Bishop frame: the frame that does not twist about the tangent.
+   4. The group: \(SO(2)\) rotating frames in the normal plane (Klein).
+   5. Cartan: the change of frame as a 1-form in a chosen frame; torsion as the Yang–Mills field in the Frenet gauge.
+   6. Ehresmann: the principal \(SO(2)\)-bundle of normal frames; fundamental vector field, connection form \(\mathcal{A}\), Bishop as horizontal, Frenet as one gauge among many.
+   7. Holonomy round a closed curve. Berry phase: rotation of polarisation in a coiled optical fibre (Tomita–Chiao).
+2. *Foucault's pendulum* (abelian, curved base).
+   1. The frame bundle of the round sphere; Levi-Civita transport as horizontal.
+   2. The compass frame as a gauge; its Yang–Mills field; curvature as the area form.
+   3. Holonomy round a latitude circle, \(2\pi\cos\alpha\) (equivalently, enclosed area). The tangent cone.
+   4. Back to the curve: Bishop transport is Levi-Civita transport along the tangent indicatrix, so the fibre's phase is an area too.
+   5. Geometric phase: the Hannay angle.
+3. *The falling cat* (non-abelian, curved base).
+   1. Configurations, shape space, \(SO(3)\).
+   2. Fundamental vector field as rigid rotation; angular momentum \(J\); the mechanical connection \(\mathcal{A} = \mathbb{I}^{-1}J\).
+   3. Zero angular momentum as horizontal; the control system \(\theta^L(\dot g) = -\Gamma(\dot x)\).
+   4. Curvature with the \([\mathcal{A}, \mathcal{A}]\) term; holonomy as the cat's turn. Geometric phase in the sense of Shapere–Wilczek.
+4. *Closing: the same mathematics elsewhere.*
+   - Berry's quantum phase: spin-\(\tfrac12\) in a slowly rotating field; the Hopf bundle \(S^3 \to S^2\) with its monopole connection.
+   - Gauge fields: \(U(1)\), \(SU(2)\), \(SU(3)\); Aharonov–Bohm as a flat connection with holonomy.
 
 * Dictionary
 
-| Object                   | General principal bundle                         | Framed curve                                                       | Falling cat                                                    |
-|--------------------------+--------------------------------------------------+--------------------------------------------------------------------+----------------------------------------------------------------|
-| total space              | \(P\)                                            | points of \(\gamma\) with an orthonormal normal frame \((N_1, N_2)\) | configurations \(Q\)                                           |
-| base                     | \(M\)                                            | the curve, parameter \(s\)                                         | shape space \(S = Q/SO(3)\)                                    |
-| group, action            | \(G\)                                            | \(SO(2)\), right action: rotate the frame in the normal plane      | \(SO(3)\), left action: rotate the whole cat                   |
-| fundamental vector field | \(\underline{\xi}\)                              | \((0, \omega N_2, -\omega N_1)\): spin the frame about \(T\)        | rigid rotation, \(\underline{\xi}(q)(a) = \xi\, q(a)\)          |
-| connection 1-form        | \(\mathcal{A}\), with \(\mathcal{A}(\underline{\xi}) = \xi\) | \(\mathcal{A} = N_1' \cdot N_2\), the twist rate            | \(\mathcal{A} = \mathbb{I}^{-1} J\)                             |
-| horizontal               | \(\ker \mathcal{A}\)                             | Bishop frame: \(N_1' \cdot N_2 = 0\)                               | zero angular momentum                                          |
-| a gauge                  | local section \(s\)                              | Frenet frame \((N, B)\), defined where the curvature is nonzero    | a standard pose \(s(x)\)                                       |
-| Yang–Mills field         | \(\Gamma = s^*\mathcal{A}\)                      | \(\Gamma = \tau\, ds\), the torsion                                | \(\Gamma = I^{-1} m\) (Montgomery)                             |
-| gauge transformation     | \(\Gamma \mapsto \mathrm{Ad}_{g^{-1}}\Gamma + g^{-1}dg\) | Frenet to Bishop: rotate by \(\theta = \int \tau\, ds\); \(\mathrm{Ad}\) trivial | non-abelian: \(\mathrm{Ad}\) matters                  |
-| curvature                | \(\mathcal{F} = d\mathcal{A} + \tfrac12[\mathcal{A}, \mathcal{A}]\) | zero: the base is one-dimensional                    | nonzero on the two-dimensional shape space                     |
-| holonomy                 | horizontal lift of a loop                        | round a closed curve: rotation by \(\oint \tau\, ds\) (mod \(2\pi\)) | the net reorientation                                        |
+| Object                   | General principal bundle                                    | Framed curve                                                         | Foucault                                                          | Falling cat                                              |
+|--------------------------+-------------------------------------------------------------+----------------------------------------------------------------------+-------------------------------------------------------------------+----------------------------------------------------------|
+| total space              | \(P\)                                                       | points of \(\gamma\) with an orthonormal normal frame \((N_1, N_2)\) | points of \(S^2\) with an orthonormal tangent frame \((e_1, e_2)\) | configurations \(Q\)                                     |
+| base                     | \(M\)                                                       | the curve, parameter \(s\)                                           | the sphere \(S^2\)                                                | shape space \(S = Q/SO(3)\)                              |
+| group, action            | \(G\)                                                       | \(SO(2)\), right: rotate the frame in the normal plane               | \(SO(2)\), right: rotate the frame in the tangent plane           | \(SO(3)\), left: rotate the whole cat                    |
+| fundamental vector field | \(\underline{\xi}\)                                         | \((0, \omega N_2, -\omega N_1)\): spin the frame about \(T\)          | \((0, \omega e_2, -\omega e_1)\): spin the frame about the normal  | rigid rotation, \(\underline{\xi}(q)(a) = \xi\, q(a)\)    |
+| connection 1-form        | \(\mathcal{A}\), with \(\mathcal{A}(\underline{\xi}) = \xi\) | \(\mathcal{A} = N_1' \cdot N_2\), the twist rate                     | \(\mathcal{A} = e_1' \cdot e_2\), Levi-Civita                      | \(\mathcal{A} = \mathbb{I}^{-1} J\)                       |
+| horizontal               | \(\ker \mathcal{A}\)                                        | Bishop frame                                                         | parallel transport: the pendulum's plane                          | zero angular momentum                                    |
+| a gauge                  | local section \(s\)                                         | Frenet frame \((N, B)\), where the curvature is nonzero              | compass frame (south, east), off the poles                        | a standard pose \(s(x)\)                                 |
+| Yang–Mills field         | \(\Gamma = s^*\mathcal{A}\)                                 | \(\Gamma = \tau\, ds\), the torsion                                  | \(\Gamma = \pm\cos\theta\, d\varphi\) (sign by orientation)       | \(\Gamma = I^{-1} m\) (Montgomery)                       |
+| gauge transformation     | \(\Gamma \mapsto \mathrm{Ad}_{g^{-1}}\Gamma + g^{-1}dg\)    | Frenet to Bishop: rotate by \(\int \tau\, ds\); \(\mathrm{Ad}\) trivial | \(\mathrm{Ad}\) trivial                                          | non-abelian: \(\mathrm{Ad}\) matters                      |
+| curvature                | \(\mathcal{F} = d\mathcal{A} + \tfrac12[\mathcal{A}, \mathcal{A}]\) | zero: the base is one-dimensional                            | \(d\Gamma\): the area form (Gauss curvature 1)                    | nonzero, with the \([\mathcal{A}, \mathcal{A}]\) term    |
+| holonomy                 | horizontal lift of a loop                                   | round a closed curve: \(\oint \tau\, ds\) (mod \(2\pi\))             | latitude circle: \(2\pi\cos\alpha\), or enclosed area             | the net reorientation                                    |
+| Berry / geometric phase  |                                                             | polarisation rotation in a coiled fibre (Tomita–Chiao)               | Hannay angle                                                      | geometric phase (Shapere–Wilczek)                        |
+
+* The fundamental vector field of \(SO(2)\) on frames
+
+Take \(SO(2)\) as the \(2 \times 2\) rotation matrices. Its Lie algebra is the skew-symmetric matrices \(\xi = \omega J\), with
+\[
+J = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}, \qquad J^2 = -I,
+\]
+so splitting the exponential series into even and odd powers gives
+\[
+\exp(t\xi) = \cos(\omega t)\, I + \sin(\omega t)\, J.
+\]
+Write a frame as a row \((N_1\ N_2)\); \(SO(2)\) acts on the right by matrix multiplication. By the definition of the fundamental vector field, and since the derivative of \(\exp(t\xi)\) at \(t = 0\) is \(\xi\),
+\[
+\underline{\xi}(s, N_1, N_2) = \frac{d}{dt}\Big|_{t=0} \big(s,\ (N_1\ N_2)\exp(t\xi)\big) = \big(0,\ (N_1\ N_2)\, \xi\big) = \big(0,\ \omega N_2,\ -\omega N_1\big),
+\]
+because \((N_1\ N_2)\,\omega J = \omega\,(N_2\ \ {-N_1})\). The connection \(\mathcal{A} = N_1' \cdot N_2\) gives \(\mathcal{A}(\underline{\xi}) = \omega N_2 \cdot N_2 = \omega\), as it must. The same computation applies to the tangent frames of the sphere.
 
 * Notes
 
-- Holonomy as area. The normal plane at \(\gamma(s)\) is the tangent plane of \(S^2\) at \(T(s)\), so the bundle of normal frames is the pullback, along the tangent indicatrix \(T : S^1 \to S^2\), of the frame bundle of the round sphere, and Bishop transport is Levi-Civita transport on \(S^2\) along \(T(s)\). By Gauss–Bonnet, the holonomy round a closed curve is \(2\pi\) minus the area enclosed by \(T(s)\), mod \(2\pi\). This is where the curvature lives: on the sphere, not on the curve.
-- Foucault: the same with the latitude circle in place of the tangent indicatrix.
+- Holonomy as area. The normal plane at \(\gamma(s)\) is the tangent plane of \(S^2\) at \(T(s)\), so the bundle of normal frames is the pullback, along the tangent indicatrix \(T : S^1 \to S^2\), of the frame bundle of the round sphere, and Bishop transport is Levi-Civita transport on \(S^2\) along \(T(s)\). By Gauss–Bonnet, the holonomy round a closed curve is \(2\pi\) minus the area enclosed by \(T(s)\), mod \(2\pi\). The curvature lives on the sphere, not on the curve.
+- Foucault in the compass gauge: \(\oint \cos\theta\, d\varphi\) round the latitude circle at co-latitude \(\alpha\) is \(2\pi\cos\alpha\), Marsden–Ratiu's form. The area form, \(2\pi(1 - \cos\alpha)\), differs by a full turn up to sign.
 - Sides: frames are naturally acted on from the right (Kobayashi–Nomizu, Tu); the cat follows Montgomery's left action. With a left action, \(\mathrm{Ad}_g\) replaces \(\mathrm{Ad}_{g^{-1}}\).
-- Signs in the fundamental vector field depend on the orientation convention for \(SO(2)\); check against \(\mathcal{A}(\underline{\xi}) = \omega\).
+- Signs in the fundamental vector field and in \(\Gamma\) depend on the orientation conventions; fix them once and check \(\mathcal{A}(\underline{\xi}) = \omega\).
+
+* Closing section: particle physics
+
+- Groups: electromagnetism \(U(1)\), weak force \(SU(2)\), strong force \(SU(3)\).
+- The gauge potential \(A_\mu\) is the Yang–Mills field \(\Gamma\); the field strength \(F\) is the curvature; gauge transformations follow \(\Gamma \mapsto \mathrm{Ad}_{g^{-1}}\Gamma + g^{-1}dg\) (=yangMills_transformation=).
+- Holonomy is a Wilson loop. Aharonov–Bohm: a flat \(U(1)\) connection outside a solenoid with holonomy round it, like the framed curve.
+- Non-abelian groups have the \([A, A]\) term, as the cat does; in QCD it makes gluons interact with each other.
+- Differences: the connection is dynamical (Yang–Mills equations), whereas the cat's is fixed by its mass distribution; matter fields live in associated vector bundles.
+- Berry's quantum phase: spin-\(\tfrac12\) in a slowly rotating magnetic field acquires \(-\tfrac12\) times the solid angle swept; geometrically the Hopf bundle \(S^3 \to S^2\) with the monopole connection.
 

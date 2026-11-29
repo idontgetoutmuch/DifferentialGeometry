@@ -1,0 +1,60 @@
+#+TITLE: Montgomery §3 in coordinate-free notation
+#+STARTUP: latexpreview
+
+* Data
+
+- \(\pi : Q \to S\): a principal \(G\)-bundle with a left action; \(\mathfrak{g} = T_eG\).
+- \(\underline{\xi}\): the fundamental vector field of \(\xi \in \mathfrak{g}\) (rigid motions), Tu's notation.
+- \(\langle\cdot,\cdot\rangle\): the kinetic metric on \(Q\), invariant under \(G\).
+- \(\theta^L\): the left Maurer–Cartan form on \(G\), \(\theta^L(\dot g) = (L_{g^{-1}})_*\dot g = g^{-1}\dot g\).
+- \(g \cdot \mu\) for \(\mu \in \mathfrak{g}^*\): the coadjoint action, \((g \cdot \mu)(\eta) = \mu(\mathrm{Ad}_{g^{-1}}\eta)\).
+
+* Mechanical objects on \(Q\)
+
+\[
+J(v)(\eta) = \langle v, \underline{\eta} \rangle, \qquad
+\mathbb{I}(q)(\xi, \eta) = \langle \underline{\xi}(q), \underline{\eta}(q) \rangle, \qquad
+\mathcal{A} = \mathbb{I}^{-1} J.
+\]
+
+- \(J\) is \(\mathfrak{g}^*\)-valued (angular momentum); \(\mathcal{A}\) is \(\mathfrak{g}\)-valued (overall angular velocity).
+- \(\mathbb{I}(q) : \mathfrak{g} \to \mathfrak{g}^*\) is the locked inertia; \(\mathcal{A}_q = \mathbb{I}(q)^{-1} \circ J_q\).
+- \(\mathcal{A}(\underline{\xi}) = \xi\), since \(J(\underline{\xi})(\eta) = \langle \underline{\xi}, \underline{\eta} \rangle = (\mathbb{I}\,\xi)(\eta)\).
+- \(\mathcal{A}(g \cdot v) = \mathrm{Ad}_g\, \mathcal{A}(v)\), since the metric is invariant.
+
+* In a gauge \(s : U \to Q\), with \(q = g \cdot s(x)\)
+
+\[
+I(x) = \mathbb{I}(s(x)), \qquad m = s^*J, \qquad \Gamma = s^*\mathcal{A} = I^{-1} m.
+\]
+
+By the product rule,
+\[
+\dot q = \underline{\dot g\, g^{-1}}(q) + g \cdot ds(\dot x),
+\]
+so, using the two properties of \(\mathcal{A}\),
+\[
+\mathcal{A}(\dot q) = \dot g\, g^{-1} + \mathrm{Ad}_g\, \Gamma(\dot x)
+= \mathrm{Ad}_g\big(\theta^L(\dot g) + \Gamma(\dot x)\big).
+\]
+
+* Montgomery's equations
+
+- (2) Angular momentum:
+  \[
+  J(\dot q) = g \cdot \big( I(x)\, \theta^L(\dot g) + m(\dot x) \big).
+  \]
+- (3), (4) Control system, from \(J(\dot q) = 0\):
+  \[
+  \theta^L(\dot g) = -\,\Gamma(\dot x).
+  \]
+- Remark 3, from \(J(\dot q) = \mu\):
+  \[
+  \theta^L(\dot g) = -\,\Gamma(\dot x) + I(x)^{-1}\big(g^{-1} \cdot \mu\big).
+  \]
+
+* Conventions
+
+- \(\mathcal{A}\) rather than \(\omega\), which is kept for angular velocity.
+- Left action, as in Montgomery. With Kobayashi–Nomizu's right action, replace \(g\) by \(g^{-1}\): \(\mathrm{Ad}_g\) becomes \(\mathrm{Ad}_{g^{-1}}\), and the gauge formula becomes \(\mathcal{A} = \mathrm{Ad}_{g^{-1}}\Gamma + \theta^L\).
+- Montgomery calls \(g^{-1}dg\) right-invariant; it satisfies \((L_h)^*\theta^L = \theta^L\), so it is the left-invariant form.

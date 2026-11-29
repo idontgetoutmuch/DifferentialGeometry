@@ -59856,3 +59856,12 @@ In summary, all good but the above corollary would round things off nicely.
 *** Next Steps / To Explore
 - [ ] Look at how *Riemannian geometry* splits into an Ehresmann connection + solder form.
 - [ ] See how changing $(G, H)$ produces Riemannian, conformal, or projective geometry.
+
+* Log for [2026-11-25 Wed 06:22]
+
+https://github.com/idontgetoutmuch/mathlib4/blob/smooth-exp-Lie-V/Mathlib/Geometry/Manifold/Algebra/FakeFormIII.lean
+https://github.com/idontgetoutmuch/mathlib4/blob/smooth-exp-Lie-V/Mathlib/Geometry/Manifold/Algebra/MaximalFlow.lean
+
+urkud DeRhamCohomology
+
+
