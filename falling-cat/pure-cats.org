@@ -1,0 +1,23 @@
+#+TITLE: Cats
+
+* Introduction
+
+Suppose you want to understand why a cat
+held upside down always lands on its paws? If you start with a model
+of a cat a rigid body then of course it can't: angular momentum must
+be conserved. But real cats are not rigid bodies and are able to
+change their shapes in complicated ways. Various non-rigid models of
+cats exist and from these, we can show how by changing its shape the
+model cats can re-orient themselves without breaking the laws of
+physics. In the main, these are stick models with point weights of
+varying degrees of sophistication. Do we have to be quite so concrete
+to understand what is going on? Can we abstract away the essentials so
+that any model satisfying some properties will show the cat landing on
+its paws? Even a continuum model that really does look like a cat
+rather an early Disney representation?
+
+Of course the answer is yes otherwise I would not have written this
+post. In doing so I hope to show why torsors are necessary, why
+Einstein's concept of curvature is insufficient and ... (open to
+suggestions here)
+
